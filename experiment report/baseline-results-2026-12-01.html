@@ -1,6 +1,6 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>两个 baseline：结果与开发进展</title><style>body{font:16px/1.65 system-ui,sans-serif;color:#162634;background:#f6f8fa;max-width:1120px;margin:auto;padding:30px}h1{font-size:28px}table{border-collapse:collapse;background:white;width:100%;margin:15px 0}th,td{padding:9px 13px;border-bottom:1px solid #dbe2e8;text-align:right;white-space:nowrap}th:first-child,td:first-child{text-align:left}th{background:#e6eef5}.scroll{overflow:auto}p,li{max-width:1050px}.note{padding:15px 20px;background:white;border-left:4px solid #2977a4}code,pre{font:13px/1.5 monospace}details{background:white;padding:15px}pre{overflow:auto;white-space:pre-wrap;word-break:break-word}</style><h1>两个 baseline：现有结果与开发进展</h1><p>更新时间（北京）：2026-12-02T19:26:53.583342+08:00</p><p class="note">P、E 是分别训练的两个选择器目标，不要求同一权重同时达标。全部为单个原始检查点；没有参数平均。Navtest 每个分数均为完整 12146 场景。E 路线候选监督：Qwen-E：全64原生V2真值；Alpamayo-E：全64原生V2真值。</p><p class="note">最新全64标签短训的完整Navtest EPDMS最高点：Qwen 89.35（新增S训练500步）；Alpamayo 88.08（新增S训练1000步）。这些模型使用经过全量Navtrain训练的父模型，本轮后续训练阶段为16384或32000场景。新的103288场景全64标签后续训练状态：alpamayo/相邻对基线 complete 3228/3228步；qwen/相邻对基线 complete 3228/3228步；alpamayo/有向原生评分 complete 3228/3228步；qwen/有向原生评分 complete 3228/3228步；alpamayo/64候选比较 complete 3228/3228步；qwen/64候选比较 complete 3228/3228步；qwen/第2遍 / LR3e-6 complete 3228/3228步；qwen/第2遍 / LR1e-5 complete 3228/3228步；alpamayo/第2遍 / LR1e-5 complete 3228/3228步；alpamayo/早期G查询 / 零信息对照 complete 3228/3228步；qwen/早期G查询 / 零信息对照 complete 3228/3228步；alpamayo/早期G查询 / 真实表征 complete 3228/3228步；qwen/早期G查询 / 真实表征 complete 3228/3228步；alpamayo/原生评分图 / 权重1 complete 3228/3228步；qwen/原生评分图 / 权重1 complete 3228/3228步；alpamayo/原生评分图 / 权重3 stopped_at_optimizer_boundary 1556/3228步；qwen/原生评分图 / 权重3 complete 3228/3228步；alpamayo/显式安全门控与质量分项组合 complete 3228/3228步；qwen/显式安全门控与质量分项组合 complete 3228/3228步；alpamayo/G查询投影LR1e-4 / 零信息 / 图权重1 complete 3228/3228步；alpamayo/G查询投影LR1e-4 / 真实表征 / 图权重1 complete 3228/3228步；alpamayo/最强G查询源模型 / 固定缓存条件标签 complete 3228/3228步；alpamayo/最强G查询源模型 / 当前软策略条件标签 complete 3228/3228步；alpamayo/G查询 / 固定条件 / 单帧总分软BCE complete 3228/3228步；alpamayo/G查询 / 当前软条件 / 两项总分软BCE complete 3228/3228步；alpamayo/当前软条件 / 短窗口LR1e-5 complete 1000/1000步；alpamayo/当前软条件 / 短窗口LR3e-6 complete 1000/1000步；alpamayo/当前硬选条件 / 短窗口LR1e-5 complete 1000/1000步；alpamayo/保留Adam状态 / 原学习率下限1e-6 complete 1000/1000步；alpamayo/保留完整状态 / 安全监督同源对照 complete 2000/2000步；alpamayo/保留完整状态 / 额外安全分项BCE complete 2000/2000步；alpamayo/保留完整状态 / 不安全高分候选排序辅助 complete 2000/2000步；alpamayo/保留完整状态 / 原生条件总分贪心排序辅助 complete 1000/1000步；alpamayo/保留完整状态 / 高选轨损失场景混合抽样 complete 1000/1000步；alpamayo/保留完整状态 / EC支路共享特征梯度隔离 complete 1000/1000步。下表选用已有完整Navtest结果的原始检查点；全量新阶段的中期检查点不代表该阶段训练已结束。</p><p>Qwen-E当前选用全量遍历阶段3228/3228步的最终检查点；当前阶段状态为complete。父模型使用完整Navtrain，短窗口不会计为新完成一遍全量训练。</p><p>Alpamayo-E当前选用全量池短窗口1000/2000步的中期检查点；当前阶段状态为complete。父模型使用完整Navtrain，短窗口不会计为新完成一遍全量训练。</p><h2>完整 Navtest 与分项</h2><div class="scroll"><table><thead><tr><th>指标</th><th>Qwen-P</th><th>Alpamayo-P</th><th>Qwen-E</th><th>Alpamayo-E</th></tr></thead><tbody><tr><td>Navtest V1 PDMS</td><td>92.18</td><td>92.65</td><td>89.24</td><td>88.44</td></tr><tr><td>Navtest V2 EPDMS</td><td>84.69</td><td>83.16</td><td>90.08</td><td>89.23</td></tr><tr><td>V2 无责任碰撞</td><td>96.86</td><td>97.37</td><td>98.77</td><td>98.30</td></tr><tr><td>V2 可行驶区域</td><td>98.49</td><td>98.30</td><td>98.13</td><td>98.25</td></tr><tr><td>V2 进展</td><td>93.34</td><td>91.70</td><td>89.06</td><td>88.52</td></tr><tr><td>V2 TTC</td><td>96.53</td><td>97.42</td><td>98.72</td><td>98.16</td></tr><tr><td>V2 车道保持</td><td>89.60</td><td>89.76</td><td>94.43</td><td>93.34</td></tr><tr><td>V2 历史舒适性</td><td>97.64</td><td>97.40</td><td>98.23</td><td>98.27</td></tr><tr><td>V2 相邻计划舒适性 EC</td><td>59.46</td><td>45.22</td><td>81.44</td><td>80.51</td></tr></tbody></table></div><h2>其他数据集</h2><div class="scroll"><table><thead><tr><th>指标</th><th>Qwen-P</th><th>Alpamayo-P</th><th>Qwen-E</th><th>Alpamayo-E</th></tr></thead><tbody><tr><td>Navhard stage1（450）</td><td>75.48</td><td>72.44</td><td>80.15</td><td>待评测</td></tr><tr><td>Navhard stage2（5462）</td><td>42.45</td><td>47.07</td><td>49.31</td><td>待评测</td></tr><tr><td>Navhard 总分</td><td>33.88</td><td>34.43</td><td>40.19</td><td>待评测</td></tr><tr><td>Navsafe DS（280）</td><td>69.04</td><td>71.93</td><td>进行中 248/280</td><td>待评测</td></tr><tr><td>Navsafe 成功率</td><td>57.14</td><td>56.43</td><td>进行中 248/280</td><td>待评测</td></tr><tr><td>Navsafe 舒适性</td><td>91.46</td><td>85.78</td><td>进行中 248/280</td><td>待评测</td></tr><tr><td>HUGSIM HDS（compat436）</td><td>33.95</td><td>34.88</td><td>30.48</td><td>待评测</td></tr><tr><td>HUGSIM HDS（fixed416）</td><td>32.58</td><td>33.29</td><td>29.64</td><td>待评测</td></tr></tbody></table></div><h3>当前E模型的剩余扣分来自哪里</h3><p>按实际所选轨迹的官方加权公式做加性分解；同时触发的乘法门扣分合并计算，避免重复统计。这是现有结果的算术归因，不能当作可实现的提分上限或模块因果收益。</p><div class="scroll"><table><tr><th>基模</th><th>EPDMS</th><th>碰撞/区域/方向/红灯乘法门</th><th>进展扣分</th><th>相邻计划舒适性扣分</th></tr><tr><td>qwen</td><td>90.080</td><td>3.742</td><td>3.393</td><td>1.809</td></tr><tr><td>alpamayo</td><td>89.233</td><td>4.154</td><td>3.556</td><td>1.886</td></tr></table></div><p>改进应同时关注安全约束、有效进展与跨帧协调，不能只提高EC而牺牲轨迹质量；该分解没有新增模型推理或仿真，也没有把Navtest标签用于训练。</p><p>已完成全部五项评测的P模型：Qwen-P、Alpamayo-P。Navsafe 表内分数仅在280场景完整结束后显示；排除数及原始结果路径见下方JSON。</p><p>Navhard 按 stage1 场景组，先将其 stage1 分数乘以该组加权 stage2 分数，再按官方聚合器求均值；总分不是表中两个全局均值直接相乘。HUGSIM compat436 包含公开版本兼容修复，不能当作未修改配置的官方436分数；同时单列 fixed416。待评测或未完成项不提供部分均分。</p><p>保留旧Alpamayo-E（9228步）的跨数据集参照：HUGSIM HDS 24.51（compat436）/23.72（fixed416）。它与当前新增中期E检查点是不同权重；其余完整结果见下方JSON。</p><h2>相比最早基线，有证据支持什么</h2><ul><li>Qwen 的纯语义基线完整 PDMS 90.70，当前 92.18；Alpamayo 初始 joint2k 为86.96，当前92.65。后者同时改变了步数、训练阶段和目标，不能把总增益归给单个模块。</li><li>同源同预算 Qwen 原生视觉特征融合：90.6963→91.2366（+0.5403，按log配对95%区间[0.0208,1.0616]）；视觉语义融合有正面证据。</li><li>同源5k joint 对照中，Qwen 增加高质量候选几何监督：91.4268→91.9681（+0.5413，区间[0.2161,0.8767]）。温和的优质轨迹几何监督有效，不是通过评分回归损失直接更新G。</li><li>Alpamayo 同一G2k、同一1k scorer预算，监督式选择 regret：90.1337→91.0743（+0.9406，区间[0.6496,1.2399]）。它使用真实评分标签，不是RL。</li><li>冻结G后继续优化S带来更高已测分数；Qwen此前PDMS冻结S续训的+0.2019区间跨0，不把它当作已确认的普适增益。Alpamayo的短训S路线已超过92，不再机械等待100k。</li><li>额外 hard-pair、source-HQ保留、生成器hidden特征输入S、MoT的小规模试验没有一致的独立增益证据，当前正式主线保持Query，不把这些都算成已生效改进。</li></ul><h2>当前开发与纠正</h2><p>PDMS joint 已对同一次前向的全部64候选做原生评分和监督，WTA仅限制G几何匹配；top-k只用于辅助排序。EPDMS旧稀疏候选方案已停止扩展，两个基模均已补齐103275个可评分场景的全部64条原生真值及85196个有效相邻对。13个原生不可评分场景保留明确缺失，不伪造零分。小规模对照与完整103288场景后续训练分别列出；各方案实际训练和完整评测进度见下表。生成器梯度保持隔离。</p><p>Qwen全量同源对照中，原生评分图损失权重0.3→1，在相同新增3228步后EPDMS提升+0.2019分，按物理录制日志聚类的配对95%区间[+0.0876, +0.3148]。同一录制的时间片段归入同组。这是监督式scorer训练目标的改进，生成器和VLM冻结、输入仍为四帧；该区间反映场景日志差异，尚不是独立训练seed复现。</p><h3>完整103288场景训练池的后续实验</h3><p>3228步预算覆盖一遍主场景流；1000步短窗口访问32000个主场景，使用同一个完整训练池，不计为新完成一遍全量训练。</p><div class="scroll"><table><tr><th>基模</th><th>方案</th><th>状态</th><th>已更新/计划</th><th>500步 EPDMS</th><th>1000步 EPDMS</th><th>2000步 EPDMS</th><th>3228步 EPDMS</th></tr><tr><td>alpamayo</td><td>相邻对基线</td><td>complete</td><td>3228/3228</td><td>88.136</td><td>88.252</td><td>88.497</td><td>88.478</td></tr><tr><td>qwen</td><td>相邻对基线</td><td>complete</td><td>3228/3228</td><td>89.486</td><td>89.444</td><td>89.670</td><td>89.681</td></tr><tr><td>alpamayo</td><td>有向原生评分</td><td>complete</td><td>3228/3228</td><td>88.055</td><td>88.251</td><td>88.546</td><td>88.493</td></tr><tr><td>qwen</td><td>有向原生评分</td><td>complete</td><td>3228/3228</td><td>89.607</td><td>89.476</td><td>89.701</td><td>89.724</td></tr><tr><td>alpamayo</td><td>64候选比较</td><td>complete</td><td>3228/3228</td><td>88.177</td><td>88.331</td><td>88.568</td><td>88.448</td></tr><tr><td>qwen</td><td>64候选比较</td><td>complete</td><td>3228/3228</td><td>89.534</td><td>89.296</td><td>89.656</td><td>89.728</td></tr><tr><td>qwen</td><td>第2遍 / LR3e-6</td><td>complete</td><td>3228/3228</td><td>89.818</td><td>89.859</td><td>89.770</td><td>89.759</td></tr><tr><td>qwen</td><td>第2遍 / LR1e-5</td><td>complete</td><td>3228/3228</td><td>89.794</td><td>89.838</td><td>89.782</td><td>89.878</td></tr><tr><td>alpamayo</td><td>第2遍 / LR1e-5</td><td>complete</td><td>3228/3228</td><td>88.521</td><td>88.477</td><td>88.567</td><td>88.758</td></tr><tr><td>alpamayo</td><td>早期G查询 / 零信息对照</td><td>complete</td><td>3228/3228</td><td>88.522</td><td>88.494</td><td>88.573</td><td>88.720</td></tr><tr><td>qwen</td><td>早期G查询 / 零信息对照</td><td>complete</td><td>3228/3228</td><td>89.796</td><td>89.855</td><td>89.764</td><td>89.897</td></tr><tr><td>alpamayo</td><td>早期G查询 / 真实表征</td><td>complete</td><td>3228/3228</td><td>88.541</td><td>88.473</td><td>88.536</td><td>88.737</td></tr><tr><td>qwen</td><td>早期G查询 / 真实表征</td><td>complete</td><td>3228/3228</td><td>89.828</td><td>89.908</td><td>89.902</td><td>89.935</td></tr><tr><td>alpamayo</td><td>原生评分图 / 权重1</td><td>complete</td><td>3228/3228</td><td>88.355</td><td>88.590</td><td>88.569</td><td>88.738</td></tr><tr><td>qwen</td><td>原生评分图 / 权重1</td><td>complete</td><td>3228/3228</td><td>89.786</td><td>89.802</td><td>89.988</td><td>90.080</td></tr><tr><td>alpamayo</td><td>原生评分图 / 权重3</td><td>stopped_at_optimizer_boundary</td><td>1556/3228</td><td>87.869</td><td>88.057</td><td>待完成</td><td>待完成</td></tr><tr><td>qwen</td><td>原生评分图 / 权重3</td><td>complete</td><td>3228/3228</td><td>89.736</td><td>89.481</td><td>89.896</td><td>89.944</td></tr><tr><td>alpamayo</td><td>显式安全门控与质量分项组合</td><td>complete</td><td>3228/3228</td><td>88.408</td><td>88.458</td><td>88.520</td><td>88.743</td></tr><tr><td>qwen</td><td>显式安全门控与质量分项组合</td><td>complete</td><td>3228/3228</td><td>89.576</td><td>89.612</td><td>89.765</td><td>89.890</td></tr><tr><td>alpamayo</td><td>G查询投影LR1e-4 / 零信息 / 图权重1</td><td>complete</td><td>3228/3228</td><td>88.362</td><td>88.573</td><td>88.596</td><td>88.719</td></tr><tr><td>alpamayo</td><td>G查询投影LR1e-4 / 真实表征 / 图权重1</td><td>complete</td><td>3228/3228</td><td>88.529</td><td>88.515</td><td>88.728</td><td>88.884</td></tr><tr><td>alpamayo</td><td>最强G查询源模型 / 固定缓存条件标签</td><td>complete</td><td>3228/3228</td><td>88.728</td><td>88.503</td><td>88.891</td><td>89.020</td></tr><tr><td>alpamayo</td><td>最强G查询源模型 / 当前软策略条件标签</td><td>complete</td><td>3228/3228</td><td>88.663</td><td>88.822</td><td>88.989</td><td>89.139</td></tr><tr><td>alpamayo</td><td>G查询 / 固定条件 / 单帧总分软BCE</td><td>complete</td><td>3228/3228</td><td>88.784</td><td>88.840</td><td>89.088</td><td>89.087</td></tr><tr><td>alpamayo</td><td>G查询 / 当前软条件 / 两项总分软BCE</td><td>complete</td><td>3228/3228</td><td>88.730</td><td>88.920</td><td>89.087</td><td>89.054</td></tr><tr><td>alpamayo</td><td>当前软条件 / 短窗口LR1e-5</td><td>complete</td><td>1000/1000</td><td>88.607</td><td>89.093</td><td>—</td><td>—</td></tr><tr><td>alpamayo</td><td>当前软条件 / 短窗口LR3e-6</td><td>complete</td><td>1000/1000</td><td>88.960</td><td>89.112</td><td>—</td><td>—</td></tr><tr><td>alpamayo</td><td>当前硬选条件 / 短窗口LR1e-5</td><td>complete</td><td>1000/1000</td><td>88.686</td><td>89.046</td><td>—</td><td>—</td></tr><tr><td>alpamayo</td><td>保留Adam状态 / 原学习率下限1e-6</td><td>complete</td><td>1000/1000</td><td>89.193</td><td>89.135</td><td>—</td><td>—</td></tr><tr><td>alpamayo</td><td>保留完整状态 / 安全监督同源对照</td><td>complete</td><td>2000/2000</td><td>89.139</td><td>89.158</td><td>89.123</td><td>—</td></tr><tr><td>alpamayo</td><td>保留完整状态 / 额外安全分项BCE</td><td>complete</td><td>2000/2000</td><td>89.148</td><td>89.233</td><td>89.176</td><td>—</td></tr><tr><td>alpamayo</td><td>保留完整状态 / 不安全高分候选排序辅助</td><td>complete</td><td>2000/2000</td><td>89.224</td><td>89.124</td><td>89.217</td><td>—</td></tr><tr><td>alpamayo</td><td>保留完整状态 / 原生条件总分贪心排序辅助</td><td>complete</td><td>1000/1000</td><td>89.133</td><td>89.102</td><td>—</td><td>—</td></tr><tr><td>alpamayo</td><td>保留完整状态 / 高选轨损失场景混合抽样</td><td>complete</td><td>1000/1000</td><td>89.197</td><td>89.097</td><td>—</td><td>—</td></tr><tr><td>alpamayo</td><td>保留完整状态 / EC支路共享特征梯度隔离</td><td>complete</td><td>1000/1000</td><td>89.116</td><td>89.200</td><td>—</td><td>—</td></tr></table></div><p>这些阶段只更新Scorer；64候选比较对照从相同基线初始化一个零输出残差块，保持数据、损失、源权重、seed及预算相同，复用完整目标缓存。已完成的结果见表，尚未建立独立有效性结论。</p><p>新增早期G查询表征对照：将本场景每条候选的冻结生成器hidden与其全局均值拼接，经零输出初始化的投影后，加到scorer的坐标查询上，再读取语义和视觉特征。同结构零信息对照接收全零特征；同时保留无分支续训参考。两基模均用103288场景、seed43、B64、LR1e-5和3228步预算。S梯度不进入G，不增加在线VLM前向；有无性能收益以完整12146场景评测判断。</p><p>另增加两基模各两组评分损失强度对照：在同一个完整首轮检查点上，将原生评分图的期望选择损失权重从0.3分别提高到1和3，保留全部64候选的总分、分项和舒适性监督。数据、原结构、seed、学习率、温度和单遍预算保持相同；这只检验监督式选轨目标的权重，不更新生成器或VLM，不采用RL。未完成的评测不提供预测成绩。</p><p>新增两基模的显式分项组合读出对照：由预测的碰撞、区域、方向、红灯合规性形成安全门控，与预测的进展、TTC、车道、历史舒适性及EC加权组合。原生单帧总分损失直接监督这一组合结果；全部64候选的分项和条件总分监督继续保留。数据、源权重、学习率、seed及3228步上限与无新表征续训参考相同。只使用原有四帧观测，不读取上一样本或额外策略记忆，尚未宣称性能提升。</p><p>Alpamayo新增两组较快学习的G查询投影对照：主scorer仍为LR1e-5，仅该零输出初始化投影用LR1e-4；在评分图权重1下比较全零与真实冻结G表征。两组均复用完整本地观测与真实64候选标签。该比较检验新设置下的信息贡献，不能单独归因为学习率变化；以完整Navtest判断。</p><p class="note">训练中断记录：worker-6曾受外部GPU进程树批量终止影响，另有15个模型启动显存不足；58个确认退出分片已迁入稳定节点并保留223个完成场景。worker-6新GPU派发暂缓，后台GPU采集已停。旧三组条件监督短训均正常完成，当前两组G查询组合训练在zt5运行；Qwen-E的NavSafe已在worker4 GPUs2,5启动。。退出状态与恢复文件均保留；未完成训练不计为已完成。</p><h3>Alpamayo条件标签更新对照</h3><p>从同一全量训练父模型step16684继续1000步，对比固定缓存参考策略条件标签、当前上一帧硬选轨条件标签、当前上一帧软选轨条件标签。三组条件监督均覆盖16个相邻当前场景的全部64候选；单帧总分与分项在每个可评分场景覆盖全部64候选，满批为4096，原生不可评分样本继续保留掩码。标签来自已有原生64×64配对评分，构造目标时隔离梯度；评分图目标保留两端梯度，G与VLM冻结。这是短窗口诊断，不表示完成新一遍103288训练，也不直接计入正式达标模型。</p><div class="scroll"><table><tr><th>条件目标</th><th>状态</th><th>新增步数</th><th>500步完整EPDMS</th><th>1000步完整EPDMS</th></tr><tr><td>parent_pair</td><td>complete</td><td>1000/1000</td><td>88.544</td><td>88.666</td></tr><tr><td>current_argmax</td><td>complete</td><td>1000/1000</td><td>88.592</td><td>88.771</td></tr><tr><td>current_soft</td><td>complete</td><td>1000/1000</td><td>88.664</td><td>88.834</td></tr></table></div><p>后续两组从实际最优88.8837的G查询表征模型继续，保留已经学到的投影，比较固定缓存条件标签与当前软策略条件标签。两组训练参数LR均为1e-5，图目标权重1，先评估500/1000步，上限3228步；可依据实际增益提前结束，较早的完整原始检查点仍可采用。</p><p>另有两组同源总分损失对照：固定条件分支只把单帧总分Huber改为软标签BCE；当前软条件分支把单帧与条件总分均改为软标签BCE。对应参考模型、数据、学习率和调度保持相同，仍监督全部64候选。用于检验高置信度误判的梯度饱和；梯度增大不是性能增益，实际收益等待完整Navtest。两组运行在worker-4 GPU2和5，NativeFiles观测用8个I/O读取线程，未复制637GB观测缓存。</p><p>条件标签完整同预算对照：当前软策略相对固定缓存条件的EPDMS变化为+0.1191分，44个物理录制日志配对95%区间[+0.0171, +0.2238]；这是单训练seed结果，不是独立多seed复现。</p><p>新增两组学习率短窗口：从已完整评测EPDMS89.1392的原始19912步权重开始，两组均显式新建AdamW阶段，比较全scorer学习率1e-5与3e-6。其余配置相同，seed45，最多1000步，500/1000步做完整Navtest；不自动延长，不计作新的一遍全量训练。worker-4 GPU6/7与现有独立闭环任务共享，生成器和VLM保持冻结。</p><p>另在zt5 GPU0运行同源、同seed、同1e-5学习率的1000步硬选条件对照：将条件目标由当前软分布的EC期望改为当前argmax对应列，仍覆盖全部64候选并隔离标签梯度。它与worker-4 LR1e-5软条件组比较，检验条件监督是否更贴近实际贪心选轨；复用zt5已有原始BF16观测缓存，不增加标签或推理输入。</p><p>新增保留训练状态的短续训：从19912步的完整恢复快照继续，保留AdamW、原seed44、RNG及主场景/相邻对游标，沿原cosine下限1e-6最多再更新1000步。使用已有constant continuation tail，不重新warmup；原阶段相对16684的步数与本次新增步数分别记录。这与fresh-Adam/seed45组同时改变优化器、采样状态和学习率历史，不作为单因素学习率对照，也不自动延长。</p><p>另有最多1000步的条件总分排序对照：从相同20912步完整状态恢复，在原损失上增加权重0.1的辅助项。对每个相邻当前场景，用当前上一帧贪心选择对应的原生EC列构造全部64候选的条件总分，让真实更好的候选胜过模型当前选择；标签构造隔离梯度，部署不增加上一样本输入。它针对安全排序辅助可能牺牲进展与跨帧舒适性的现象，仍需完整Navtest验证。</p><p>该条件贪心排序对照已完成完整Navtest：500步89.1328、1000步89.1019，分别低于同预算对照89.1390、89.1579。当前不延长、不纳入有效改进。</p><p>新增难场景抽样对照：在既有4096个Navtrain诊断场景中，按父模型真实选轨损失选出1024个场景；该子集平均损失20.49分，整组5.85分。保留103288场景训练池，每步32个主场景中24个均匀抽样、8个难例；16个相邻对中12个均匀、4个难例。保留20912步Adam/RNG与1e-6学习率下限，最多新增1000步，在500/1000步完整评测。没有新增评分或使用Navtest标签；难例来自训练集已见诊断子集，不代表全103288场景挖掘。所有被抽中场景仍监督全部64候选，1000步不能算新的一遍完整训练。</p><p>另有1000步梯度隔离对照：EC/跨帧舒适性打分支路接收detach后的共用隐藏表征，其读出头继续学习；其他打分支路仍更新共用场景及轨迹表征。输入、前向打分公式、全部64候选标签、优化器和采样状态与同源对照一致，用于检验EC任务的梯度干扰。500/1000步完整评测，不自动延长。</p><p>上述两组完整终点已齐：难场景抽样500/1000步为89.1974/89.0970；EC支路梯度隔离为89.1161/89.2000。原同源均匀抽样对照为89.1390/89.1579。两组均未超过现有89.2333原始权重，不延长、不列入已确认有效的改进。后续结合完整候选原生评分，选择表征或生成端的改进方向。</p><p>总分损失对照最终结果已齐：固定条件Huber 89.0201，固定条件单帧BCE 89.0870；当前软条件Huber 89.1392，当前软条件双BCE 89.0538。BCE两组终点均未超过当前最优，暂保留Huber；这不证明BCE在其他配置下一定无效。</p><p>worker-6捕获到外部脚本枚举GPU进程及启动树后批量终止任务；另有模型启动显存不足，原因分别保留。58个确认已退出的分片已重新安排到稳定节点，保留223个已完成场景及原重试记录。worker-6新GPU派发继续暂缓，后台采集只覆盖实际承载GPU工作的容器。</p><p>NavSafe计划在worker-4与zt5共16张卡逐步派发：现有HUGSIM场景保留，自然结束后释放对应资源。每卡最多一个NuRec评测，默认一个独立HUGSIM；明确记录的低均值卡最多两个，另保留已运行的scorer训练。所有新增进程仍需通过实时显存、CPU及进程归属检查；计划卡数不代表已全部启动，压力脚本不与真实任务混用。</p><h3>安全分项诊断与新训练对照</h3><p>使用既有4096个Navtrain诊断场景、完整原生64候选真值及3569个相邻对。这些场景已被父模型训练见过，不是完整Navtest或独立泛化证据。对三个检查点，直接用预测安全门限制或重加权总分没有稳定收益；模型选中的真实零安全门候选，其预测安全门仍约0.88，提示需改善安全识别和错误排序。使用真实门值的事后反事实仅用于诊断，不是可部署方法或正式成绩。</p><p>据此新增三组严格同源训练：从20912步完整恢复状态开始，保留AdamW、seed44、RNG、游标和1e-6学习率下限，比较原损失、额外安全分项BCE（权重1）、不安全高分候选排序辅助（权重0.3）。主总分与分项监督仍覆盖全部64候选；只有额外排序项关注预测top8中的真实零安全门候选，对比全部高质量安全候选。G与VLM冻结，最多新增2000步，500/1000/2000步均完整评测，不自动延长。</p><p>三组已全部训练和评测完成：安全BCE在1000步得到当前Alpamayo最高EPDMS89.2333，比匹配对照高0.0754分，44个物理录制配对95%区间[0.0078,0.1460]；2000步回落至89.1756。安全排序辅助2000步89.2174，改善碰撞/道路合规但损失进展及跨帧舒适性。保留早期原始检查点，不自动延长；以上为单seed、多检查点比较，不能当成独立复现。</p><p>Alpamayo冻结观测的本地张量缓存：complete，103288/103288场景。仅复制既有特征并保留原BF16数值，不重编码、重评分或改变训练标签；实际换用以各训练recipe为准。这是I/O优化，不计为算法性能增益。</p><p>Alpamayo候选质量诊断：complete_hindsight_candidate_diagnostic，已记录12146/12146场景。复用既有64候选，用原生反应式V2和相邻EC分析生成器覆盖、选轨误差与几何差异。这些Navtest诊断标签不进入训练；单帧oracle不是EPDMS，事后全链最优也不是可部署模型成绩，未完成时不报告均分。</p><h3>完整64候选集合：生成质量与选轨差距</h3><p>固定Alpamayo G2k候选，参考选择器为14456步原始模型，正式EPDMS88.5897。下列事后统计需要全部原生真值，用于确定后续改进方向，不计入模型成绩表。</p><div class="scroll"><table><tr><th>诊断指标</th><th>值</th></tr><tr><td>全部64候选的平均单帧分</td><td>43.7887</td></tr><tr><td>单帧逐场景oracle</td><td>98.4843</td></tr><tr><td>参考选择器所选单帧分</td><td>90.3130</td></tr><tr><td>所选单帧平均损失</td><td>8.1713</td></tr><tr><td>全链事后EPDMS上界</td><td>97.0750</td></tr><tr><td>存在完全安全候选的场景比例（%）</td><td>99.4813</td></tr><tr><td>近优高分候选平均条数</td><td>12.5189</td></tr><tr><td>近优候选平均两两ADE（米）</td><td>2.1053</td></tr></table></div><p>高分定义为原生单帧分≥90，近优定义为距该场景oracle不超过1分。几何ADE在9765个至少有两条近优高分候选的场景中计算。</p><p>跨帧候选查询连续性：全部候选边EC 18.15%；相同query编号EC 42.08%；双端单帧≥90分候选边EC 36.32%；双端高分且同query编号EC 52.00%；编号连续性需与几何质量及原生分数结合判断，编号本身不能证明驾驶策略。</p><p>混合配对密度包含不同驾驶模式，不能单独证明生成器连续性差。双端已有高分候选的9374个相邻对中，93.32%存在至少一条高分相容边。按全相邻对中高分候选出现次数统计，69.29%的当前候选有高分相容前驱，78.71%的上一帧候选有高分相容后继。</p><p>参考14456步模型的6564组双端高分选轨中，1117组互不相容；其中855组可在保持一侧选择不变时，找到另一侧的高分相容替换。局部可替换性不能直接推出完整因果策略的可达成绩；这些指标支持优先研究模式匹配和候选区分，同时继续分析候选集的稳健性。</p><p class="note">新增加速缓存曾遗漏占用对象ID，可能合并形状相同的不同对象；现已修正并通过原生占用图验证。此前未启用缓存的标签继续复用，可能受影响的标签在独立目录重算。旧16k对照已从正式模型选择中排除，由修正版对照替代。表中P基线和原始E父模型不受这项缓存改动影响。</p><h3>当前全64原生标签的小规模对照</h3><div class="scroll"><table><tr><th>基模</th><th>训练场景</th><th>打分形式</th><th>候选交互K</th><th>观测几何</th><th>当前车辆查询数</th><th>车辆辅助权重</th><th>单帧regret权重</th><th>条件排序KL权重</th><th>训练温度</th><th>上一帧条件</th><th>初始LR</th><th>实际更新</th><th>状态</th><th>500步 EPDMS</th><th>1000步 EPDMS</th></tr><tr><td>qwen</td><td>16384</td><td>分项组合</td><td>0</td><td>无</td><td>0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.05</td><td>候选库原选择</td><td>3e-06</td><td>1000/1000</td><td>complete</td><td>89.19</td><td>89.13</td></tr><tr><td>qwen</td><td>16384</td><td>分项组合</td><td>0</td><td>无</td><td>0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.05</td><td>候选库原选择</td><td>1e-05</td><td>1000/1000</td><td>complete</td><td>89.24</td><td>89.21</td></tr><tr><td>alpamayo</td><td>16384</td><td>分项组合</td><td>0</td><td>无</td><td>0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.05</td><td>候选库原选择</td><td>3e-06</td><td>1000/1000</td><td>complete</td><td>87.81</td><td>87.89</td></tr><tr><td>alpamayo</td><td>16384</td><td>分项组合</td><td>0</td><td>无</td><td>0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.05</td><td>候选库原选择</td><td>1e-05</td><td>1000/1000</td><td>complete</td><td>87.87</td><td>88.00</td></tr><tr><td>qwen</td><td>16384</td><td>分项组合</td><td>0</td><td>无</td><td>0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.05</td><td>当前固定E父模型的选择</td><td>1e-05</td><td>1000/1000</td><td>complete</td><td>89.25</td><td>89.25</td></tr><tr><td>alpamayo</td><td>16384</td><td>分项组合</td><td>0</td><td>无</td><td>0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.05</td><td>当前固定E父模型的选择</td><td>1e-05</td><td>1000/1000</td><td>complete</td><td>87.79</td><td>87.97</td></tr><tr><td>qwen</td><td>16384</td><td>直接条件总分</td><td>0</td><td>无</td><td>0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.05</td><td>当前固定E父模型的选择</td><td>1e-05</td><td>1000/1000</td><td>complete</td><td>89.34</td><td>89.21</td></tr><tr><td>alpamayo</td><td>16384</td><td>直接条件总分</td><td>0</td><td>无</td><td>0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.05</td><td>当前固定E父模型的选择</td><td>1e-05</td><td>1000/1000</td><td>complete</td><td>87.75</td><td>87.91</td></tr><tr><td>qwen</td><td>16384</td><td>分项组合</td><td>0</td><td>无</td><td>0</td><td>0.0</td><td>0.3</td><td>0.0</td><td>0.05</td><td>当前固定E父模型的选择</td><td>1e-05</td><td>1000/1000</td><td>complete</td><td>89.26</td><td>89.22</td></tr><tr><td>alpamayo</td><td>16384</td><td>分项组合</td><td>0</td><td>无</td><td>0</td><td>0.0</td><td>0.3</td><td>0.0</td><td>0.05</td><td>当前固定E父模型的选择</td><td>1e-05</td><td>1000/1000</td><td>complete</td><td>87.88</td><td>88.07</td></tr><tr><td>qwen</td><td>16384</td><td>分项组合</td><td>0</td><td>无</td><td>0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.01</td><td>当前固定E父模型的选择</td><td>1e-05</td><td>1000/1000</td><td>complete</td><td>89.24</td><td>89.13</td></tr><tr><td>alpamayo</td><td>16384</td><td>分项组合</td><td>0</td><td>无</td><td>0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.01</td><td>当前固定E父模型的选择</td><td>1e-05</td><td>1000/1000</td><td>complete</td><td>87.76</td><td>87.84</td></tr><tr><td>qwen</td><td>16384</td><td>分项组合</td><td>0</td><td>无</td><td>0</td><td>0.0</td><td>0.0</td><td>0.3</td><td>0.05</td><td>当前固定E父模型的选择</td><td>1e-05</td><td>1000/1000</td><td>complete</td><td>86.68</td><td>86.47</td></tr><tr><td>alpamayo</td><td>16384</td><td>分项组合</td><td>0</td><td>无</td><td>0</td><td>0.0</td><td>0.0</td><td>0.3</td><td>0.05</td><td>当前固定E父模型的选择</td><td>1e-05</td><td>1000/1000</td><td>complete</td><td>86.26</td><td>86.18</td></tr><tr><td>qwen</td><td>32000</td><td>分项组合</td><td>0</td><td>无</td><td>0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.05</td><td>候选库原选择</td><td>1e-05</td><td>1000/1000</td><td>complete</td><td>89.29</td><td>89.28</td></tr><tr><td>alpamayo</td><td>32000</td><td>分项组合</td><td>0</td><td>无</td><td>0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.05</td><td>候选库原选择</td><td>1e-05</td><td>1000/1000</td><td>complete</td><td>87.96</td><td>88.02</td></tr><tr><td>qwen</td><td>32000</td><td>分项组合</td><td>64</td><td>无</td><td>0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.05</td><td>候选库原选择</td><td>1e-05</td><td>1000/1000</td><td>complete</td><td>89.35</td><td>89.25</td></tr><tr><td>alpamayo</td><td>32000</td><td>分项组合</td><td>64</td><td>无</td><td>0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.05</td><td>候选库原选择</td><td>1e-05</td><td>1000/1000</td><td>complete</td><td>87.75</td><td>88.08</td></tr><tr><td>qwen</td><td>32000</td><td>分项组合</td><td>0</td><td>actual</td><td>0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.05</td><td>候选库原选择</td><td>1e-05</td><td>1000/1000</td><td>complete</td><td>89.30</td><td>89.28</td></tr><tr><td>qwen</td><td>32000</td><td>分项组合</td><td>0</td><td>zero</td><td>0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.05</td><td>候选库原选择</td><td>1e-05</td><td>1000/1000</td><td>complete</td><td>89.32</td><td>89.31</td></tr><tr><td>alpamayo</td><td>32000</td><td>分项组合</td><td>0</td><td>actual</td><td>0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.05</td><td>候选库原选择</td><td>1e-05</td><td>1000/1000</td><td>complete</td><td>87.98</td><td>88.04</td></tr><tr><td>alpamayo</td><td>32000</td><td>分项组合</td><td>0</td><td>zero</td><td>0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.05</td><td>候选库原选择</td><td>1e-05</td><td>1000/1000</td><td>complete</td><td>87.95</td><td>88.05</td></tr><tr><td>alpamayo</td><td>32000</td><td>分项组合</td><td>0</td><td>无</td><td>32</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.05</td><td>候选库原选择</td><td>1e-05</td><td>1000/1000</td><td>complete</td><td>87.98</td><td>88.01</td></tr><tr><td>alpamayo</td><td>32000</td><td>分项组合</td><td>0</td><td>无</td><td>32</td><td>0.1</td><td>0.0</td><td>0.0</td><td>0.05</td><td>候选库原选择</td><td>1e-05</td><td>1000/1000</td><td>complete</td><td>87.91</td><td>88.00</td></tr><tr><td>alpamayo / 对象分支梯度隔离</td><td>32000</td><td>分项组合</td><td>0</td><td>无</td><td>32</td><td>0.1</td><td>0.0</td><td>0.0</td><td>0.05</td><td>候选库原选择</td><td>1e-05</td><td>1000/1000</td><td>complete</td><td>87.95</td><td>87.98</td></tr><tr><td>alpamayo / 协调单选</td><td>32000</td><td>分项组合</td><td>0</td><td>无</td><td>0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.05</td><td>候选库原选择</td><td>1e-05</td><td>1000/1000</td><td>complete</td><td>87.77</td><td>87.55</td></tr><tr><td>alpamayo / 近优集合</td><td>32000</td><td>分项组合</td><td>0</td><td>无</td><td>0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.05</td><td>候选库原选择</td><td>1e-05</td><td>1000/1000</td><td>complete</td><td>87.66</td><td>87.13</td></tr><tr><td>qwen / 协调单选</td><td>32000</td><td>分项组合</td><td>0</td><td>无</td><td>0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.05</td><td>候选库原选择</td><td>1e-05</td><td>1000/1000</td><td>complete</td><td>88.28</td><td>88.08</td></tr><tr><td>qwen / 近优集合</td><td>32000</td><td>分项组合</td><td>0</td><td>无</td><td>0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.05</td><td>候选库原选择</td><td>1e-05</td><td>1000/1000</td><td>complete</td><td>88.33</td><td>88.16</td></tr></table></div><p>当前包括四组LR/覆盖对照、两组上一帧条件对照、两组直接条件总分读出对照、两组原生单帧选轨regret辅助损失对照、两组训练温度0.01对照、两组条件排序KL对照，以及两组扩大场景覆盖的对照。同一基模内沿用原始父模型、B64和1000步；大多数对照使用16384场景，扩大覆盖对照使用共同32000场景，包含原16384场景，在相同预算下完成一个主样本遍历。直接总分方案同时改变读出形式与该头的初始化；单帧regret仅新增权重0.3的监督损失；温度方案仅改变选轨regret温度；条件排序KL仅新增权重0.3的场景内候选分布监督，标签和预测温度均为0.05。扩大覆盖方案保留原损失。部署仍为argmax。500/1000步检查点分别评测完整12146场景Navtest V1/V2，未完成项不提供部分均分。小规模后续训练所得分数单列，不能冒充全量103288场景训练的最终成绩。</p><p>另完成两个全64候选交互小规模对照：在相同32000场景、9680相邻对、原始父模型与损失配置下，只增加一个候选比较残差块。全部64个候选参与交互并继续接受原生标签监督；部署只读取当前观测和候选表征。新分支从零输出开始，生成器与VLM保持冻结。小规模收益约0.06分，尚不充分；已启动103288场景的同源对照验证，不能提前计为有效改进。</p><p>新增四组当前观测几何对照：Qwen与Alpamayo分别比较相同位置适配器接收实际相机射线特征或全零输入。同用32000场景、全部64候选原生监督和1000步预算。该特征只编码当前相机标定及名义平地位置，不能当作实测深度；不更新VLM或生成器。未完成的完整Navtest结果保持空缺。</p><p>当前相机射线的8个完整EPDMS检查点已全部完成：实际几何相对同容量零输入，没有稳定增益；正式全量后续训练保持原设计，不增加该分支。</p><p>新增两组Alpamayo当前车辆对象表征对照，后台调度状态：complete；当前车辆标签已提交32000/32000个场景。两组均保留64条轨迹、32个独立车辆查询，比较车辆辅助监督权重0与0.1；G和VLM冻结，只读当前观测。标签只用于辅助损失，不作为推理输入；尚未训练或评测的阶段不提供成绩。</p><p>完整103288场景的车辆辅助标签准备：103288/103288个场景。已复用32000场景；13个明确不可评分场景使用整场景辅助损失掩码，不作为背景负样本。该标签准备不等同于新模型已经完成全量训练，也不代表Navtest分数提升。</p><p>车辆辅助监督的四个完整EPDMS检查点已全部完成：87.91–88.01，没有稳定收益，当前版本不加入全量主线。</p><p>新增对象分支梯度隔离对照：同源32k数据、相同前向结构和辅助权重0.1，只隔离该分支回到共享语义/视觉特征的梯度；直接scorer训练保持。该控制同时阻断对象分支的辅助梯度与打分梯度，不能解释成只移除辅助梯度。</p><p>新增跨帧候选选择监督：使用同一32k训练图的原生64候选标签和9680条相邻边，对比单个协调teacher选择与近优候选集合的概率质量监督，辅助权重均为0.02。只在有相邻边的节点施加额外teacher损失，基础评分仍学习每批全部4096个候选标签；teacher不作为推理输入。集合成员资格本身不保证联合选轨兼容，原有相邻对regret损失继续保留。</p><p>Qwen与Alpamayo的上述四组训练及500/1000步完整Navtest均已完成；两种额外teacher监督都没有改善匹配基线的EPDMS，不继续扩展到全量。对象分支梯度隔离也未呈现稳定收益。</p><p>新增两组完整103288场景的有向原生评分期望损失对照，与两组原基线并行安排。保持同一生成器、同一打分器结构、数据、B64与3228步预算；将权重0.3的对称相邻对代理损失替换为按官方EC=0/1评分值构造的有向图期望代价。它是基于全部候选标签的监督损失，训练时对选择概率求期望，部署仍为单次前向argmax；训练期望值不是官方EPDMS评测分数。新对照暂无性能结论。</p><p>全量主样本仍为103288场景，13个原生不可评分场景保留缺失掩码；时序采样池从85216个原始相邻对中排除涉及这些场景的20个不可评分对，保留85196个有效相邻对。训练和目标打包共用这一规则，未把缺失标签设为零。</p><p>温度对照四个完整检查点已全部完成。训练温度0.01相对0.05的EPDMS差值：qwen500步 -0.008；qwen1000步 -0.115；alpamayo500步 -0.030；alpamayo1000步 -0.128。本轮未观察到收益，当前全量后续训练保留0.05；不继续扩展0.01对照。该结论限于本次单seed配置。</p><p>按日志配对的2000次聚类重采样显示，500/1000步四个“自身父模型条件减候选库条件”的95%区间都跨0；现阶段没有足够证据统一改用自身父模型条件。这是单seed检查点比较，不代表训练多seed复现。</p><h3>Qwen scorer机制诊断：训练留出场景</h3><p>4096个当前场景、1651个相邻对，排除在新增16384场景适配之外；父模型已使用完整Navtrain。以下指标用于解释校准、选轨质量与连续性的取舍，正式完整Navtest结果见上表。</p><div class="scroll"><table><tr><th>方案/新增步数</th><th>全64单帧MAE</th><th>所选单帧质量</th><th>自身上一帧EC</th><th>当前条件效用</th></tr><tr><td>factorized_500</td><td>15.621</td><td>93.372</td><td>82.495</td><td>92.096</td></tr><tr><td>direct_500</td><td>15.464</td><td>93.767</td><td>80.254</td><td>92.224</td></tr><tr><td>single_regret03_500</td><td>16.120</td><td>93.615</td><td>80.981</td><td>92.125</td></tr><tr><td>factorized_1000</td><td>15.466</td><td>93.585</td><td>82.617</td><td>92.351</td></tr><tr><td>direct_1000</td><td>15.265</td><td>93.773</td><td>80.497</td><td>92.288</td></tr><tr><td>single_regret03_1000</td><td>16.039</td><td>93.709</td><td>81.163</td><td>92.242</td></tr></table></div><p>单帧regret对照在1000步将所选单帧质量93.585提高到93.709，同时相邻EC82.617降到81.163，说明候选质量与跨帧协调需要共同优化。回归MAE并不单独决定选轨质量。</p><p>同一留出相邻对上，分项组合1000步模型的平衡相邻对效用：训练温度0.05的软选择为88.359，贪心选择为92.203；温度0.01的软选择为91.325。这是训练代理目标的诊断，正温度后处理保持argmax不变。已据此开展重新训练的温度对照，正式结果见上表；软选择代理数值本身不代表Navtest提升。</p><h3>候选覆盖、排序与几何差异：训练留出诊断</h3><p>4096个场景未用于新增16k适配，父模型已见过完整Navtrain。64候选平均原生单帧质量为63.07，真值最优候选平均为99.18；每场景平均20.18条候选距本场景最优值不超过1分。在oracle至少90且有多条近优候选的3676个场景中，近优候选的平均成对XY距离为1.801米。该距离取8个规划时刻的平均，只说明几何分离。</p><div class="scroll"><table><tr><th>方案</th><th>实际所选单帧质量</th><th>前4真值择优</th><th>前8真值择优</th><th>全64真值最优</th><th>前8平均成对XY距离/米</th></tr><tr><td>factorized_1000</td><td>93.585</td><td>96.171</td><td>97.327</td><td>99.180</td><td>1.386</td></tr><tr><td>direct_1000</td><td>93.773</td><td>96.427</td><td>97.518</td><td>99.180</td><td>1.402</td></tr><tr><td>single_regret03_1000</td><td>93.709</td><td>96.375</td><td>97.424</td><td>99.180</td><td>1.396</td></tr></table></div><p>前K真值择优读取候选标签，是回顾性覆盖诊断，不是可部署策略或Navtest成绩。候选平均质量、近优覆盖和几何多样性应分别观察；当前候选库同时存在低质量长尾和多条几何分离的近优方案。</p><p>分项组合1000步模型中，预测前两名分差最低与最高四分位的真实选轨损失分别为4.21和7.46分；此处较大预测分差没有对应较低误差，不能单凭分差判断可靠性。相邻对代理效用从贪心92.20到只改一侧的真值最优97.13，两侧联合真值最优为98.70；这分解了单帧排序与跨帧协调的剩余空间，不替代官方EPDMS。</p><p>本轮短训对照包括直接预测条件总分、原生单帧选轨regret和条件排序KL辅助损失，保留回归、分项和EC辅助监督，最终按完整EPDMS选择模型。全量原生64候选标签已完成，继续进行103288场景的scorer后续训练。每批64个观测样本、每个样本64候选，完整可评分批次有4096个真实候选标签；未知标签维持掩码。部署仍只读四帧观测和64候选，不读取上一样本输入或真值。持续开发以完整Navtest为先，达标E检查点优先补齐其他数据集评测。</p><details><summary>原始权重、结果路径和完整分项 JSON</summary><pre>{
-  &quot;observed_unix&quot;: 1796210813.5833416,
-  &quot;observed_Beijing&quot;: &quot;2026-12-02T19:26:53.583342+08:00&quot;,
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>两个 baseline：结果与开发进展</title><style>body{font:16px/1.65 system-ui,sans-serif;color:#162634;background:#f6f8fa;max-width:1120px;margin:auto;padding:30px}h1{font-size:28px}table{border-collapse:collapse;background:white;width:100%;margin:15px 0}th,td{padding:9px 13px;border-bottom:1px solid #dbe2e8;text-align:right;white-space:nowrap}th:first-child,td:first-child{text-align:left}th{background:#e6eef5}.scroll{overflow:auto}p,li{max-width:1050px}.note{padding:15px 20px;background:white;border-left:4px solid #2977a4}code,pre{font:13px/1.5 monospace}details{background:white;padding:15px}pre{overflow:auto;white-space:pre-wrap;word-break:break-word}</style><h1>两个 baseline：现有结果与开发进展</h1><p>更新时间（北京）：2026-12-02T20:24:28.272856+08:00</p><p class="note">P、E 是分别训练的两个选择器目标，不要求同一权重同时达标。全部为单个原始检查点；没有参数平均。Navtest 每个分数均为完整 12146 场景。E 路线候选监督：Qwen-E：全64原生V2真值；Alpamayo-E：全64原生V2真值。</p><p class="note">最新全64标签短训的完整Navtest EPDMS最高点：Qwen 89.35（新增S训练500步）；Alpamayo 88.08（新增S训练1000步）。这些模型使用经过全量Navtrain训练的父模型，本轮后续训练阶段为16384或32000场景。新的103288场景全64标签后续训练状态：alpamayo/相邻对基线 complete 3228/3228步；qwen/相邻对基线 complete 3228/3228步；alpamayo/有向原生评分 complete 3228/3228步；qwen/有向原生评分 complete 3228/3228步；alpamayo/64候选比较 complete 3228/3228步；qwen/64候选比较 complete 3228/3228步；qwen/第2遍 / LR3e-6 complete 3228/3228步；qwen/第2遍 / LR1e-5 complete 3228/3228步；alpamayo/第2遍 / LR1e-5 complete 3228/3228步；alpamayo/早期G查询 / 零信息对照 complete 3228/3228步；qwen/早期G查询 / 零信息对照 complete 3228/3228步；alpamayo/早期G查询 / 真实表征 complete 3228/3228步；qwen/早期G查询 / 真实表征 complete 3228/3228步；alpamayo/原生评分图 / 权重1 complete 3228/3228步；qwen/原生评分图 / 权重1 complete 3228/3228步；alpamayo/原生评分图 / 权重3 stopped_at_optimizer_boundary 1556/3228步；qwen/原生评分图 / 权重3 complete 3228/3228步；alpamayo/显式安全门控与质量分项组合 complete 3228/3228步；qwen/显式安全门控与质量分项组合 complete 3228/3228步；alpamayo/G查询投影LR1e-4 / 零信息 / 图权重1 complete 3228/3228步；alpamayo/G查询投影LR1e-4 / 真实表征 / 图权重1 complete 3228/3228步；alpamayo/最强G查询源模型 / 固定缓存条件标签 complete 3228/3228步；alpamayo/最强G查询源模型 / 当前软策略条件标签 complete 3228/3228步；alpamayo/G查询 / 固定条件 / 单帧总分软BCE complete 3228/3228步；alpamayo/G查询 / 当前软条件 / 两项总分软BCE complete 3228/3228步；alpamayo/当前软条件 / 短窗口LR1e-5 complete 1000/1000步；alpamayo/当前软条件 / 短窗口LR3e-6 complete 1000/1000步；alpamayo/当前硬选条件 / 短窗口LR1e-5 complete 1000/1000步；alpamayo/保留Adam状态 / 原学习率下限1e-6 complete 1000/1000步；alpamayo/保留完整状态 / 安全监督同源对照 complete 2000/2000步；alpamayo/保留完整状态 / 额外安全分项BCE complete 2000/2000步；alpamayo/保留完整状态 / 不安全高分候选排序辅助 complete 2000/2000步；alpamayo/保留完整状态 / 原生条件总分贪心排序辅助 complete 1000/1000步；alpamayo/保留完整状态 / 高选轨损失场景混合抽样 complete 1000/1000步；alpamayo/保留完整状态 / EC支路共享特征梯度隔离 complete 1000/1000步；alpamayo/点级原生视觉 / 同结构零信息对照 complete 1000/1000步；alpamayo/点级原生视觉 / 真实图像特征 complete 1000/1000步。下表选用已有完整Navtest结果的原始检查点；全量新阶段的中期检查点不代表该阶段训练已结束。</p><p>Qwen-E当前选用全量遍历阶段3228/3228步的最终检查点；当前阶段状态为complete。父模型使用完整Navtrain，短窗口不会计为新完成一遍全量训练。</p><p>Alpamayo-E当前选用全量池短窗口1000/1000步的最终检查点；当前阶段状态为complete。父模型使用完整Navtrain，短窗口不会计为新完成一遍全量训练。</p><h2>完整 Navtest 与分项</h2><div class="scroll"><table><thead><tr><th>指标</th><th>Qwen-P</th><th>Alpamayo-P</th><th>Qwen-E</th><th>Alpamayo-E</th></tr></thead><tbody><tr><td>Navtest V1 PDMS</td><td>92.18</td><td>92.65</td><td>89.24</td><td>88.41</td></tr><tr><td>Navtest V2 EPDMS</td><td>84.69</td><td>83.16</td><td>90.08</td><td>89.27</td></tr><tr><td>V2 无责任碰撞</td><td>96.86</td><td>97.37</td><td>98.77</td><td>98.27</td></tr><tr><td>V2 可行驶区域</td><td>98.49</td><td>98.30</td><td>98.13</td><td>98.24</td></tr><tr><td>V2 进展</td><td>93.34</td><td>91.70</td><td>89.06</td><td>88.57</td></tr><tr><td>V2 TTC</td><td>96.53</td><td>97.42</td><td>98.72</td><td>98.16</td></tr><tr><td>V2 车道保持</td><td>89.60</td><td>89.76</td><td>94.43</td><td>93.45</td></tr><tr><td>V2 历史舒适性</td><td>97.64</td><td>97.40</td><td>98.23</td><td>98.27</td></tr><tr><td>V2 相邻计划舒适性 EC</td><td>59.46</td><td>45.22</td><td>81.44</td><td>80.90</td></tr></tbody></table></div><h2>其他数据集</h2><div class="scroll"><table><thead><tr><th>指标</th><th>Qwen-P</th><th>Alpamayo-P</th><th>Qwen-E</th><th>Alpamayo-E</th></tr></thead><tbody><tr><td>Navhard stage1（450）</td><td>75.48</td><td>72.44</td><td>80.15</td><td>待评测</td></tr><tr><td>Navhard stage2（5462）</td><td>42.45</td><td>47.07</td><td>49.31</td><td>待评测</td></tr><tr><td>Navhard 总分</td><td>33.88</td><td>34.43</td><td>40.19</td><td>待评测</td></tr><tr><td>Navsafe DS（280）</td><td>69.04</td><td>71.93</td><td>70.92</td><td>待评测</td></tr><tr><td>Navsafe 成功率</td><td>57.14</td><td>56.43</td><td>58.21</td><td>待评测</td></tr><tr><td>Navsafe 舒适性</td><td>91.46</td><td>85.78</td><td>89.49</td><td>待评测</td></tr><tr><td>HUGSIM HDS（compat436）</td><td>33.95</td><td>34.88</td><td>30.48</td><td>待评测</td></tr><tr><td>HUGSIM HDS（fixed416）</td><td>32.58</td><td>33.29</td><td>29.64</td><td>待评测</td></tr></tbody></table></div><h3>当前E模型的剩余扣分来自哪里</h3><p>按实际所选轨迹的官方加权公式做加性分解；同时触发的乘法门扣分合并计算，避免重复统计。这是现有结果的算术归因，不能当作可实现的提分上限或模块因果收益。</p><div class="scroll"><table><tr><th>基模</th><th>EPDMS</th><th>碰撞/区域/方向/红灯乘法门</th><th>进展扣分</th><th>相邻计划舒适性扣分</th></tr><tr><td>qwen</td><td>90.080</td><td>3.742</td><td>3.393</td><td>1.809</td></tr><tr><td>alpamayo</td><td>89.267</td><td>4.191</td><td>3.543</td><td>1.849</td></tr></table></div><p>改进应同时关注安全约束、有效进展与跨帧协调，不能只提高EC而牺牲轨迹质量；该分解没有新增模型推理或仿真，也没有把Navtest标签用于训练。</p><p>已完成全部五项评测的当前模型：Qwen-P、Alpamayo-P、Qwen-E。Navsafe 表内分数仅在280场景完整结束后显示；排除数及原始结果路径见下方JSON。</p><p>Navhard 按 stage1 场景组，先将其 stage1 分数乘以该组加权 stage2 分数，再按官方聚合器求均值；总分不是表中两个全局均值直接相乘。HUGSIM compat436 包含公开版本兼容修复，不能当作未修改配置的官方436分数；同时单列 fixed416。待评测或未完成项不提供部分均分。</p><p>保留旧Alpamayo-E（9228步）的跨数据集参照：HUGSIM HDS 24.51（compat436）/23.72（fixed416）。它与当前新增中期E检查点是不同权重；其余完整结果见下方JSON。</p><h2>相比最早基线，有证据支持什么</h2><ul><li>Qwen 的纯语义基线完整 PDMS 90.70，当前 92.18；Alpamayo 初始 joint2k 为86.96，当前92.65。后者同时改变了步数、训练阶段和目标，不能把总增益归给单个模块。</li><li>同源同预算 Qwen 原生视觉特征融合：90.6963→91.2366（+0.5403，按log配对95%区间[0.0208,1.0616]）；视觉语义融合有正面证据。</li><li>同源5k joint 对照中，Qwen 增加高质量候选几何监督：91.4268→91.9681（+0.5413，区间[0.2161,0.8767]）。温和的优质轨迹几何监督有效，不是通过评分回归损失直接更新G。</li><li>Alpamayo 同一G2k、同一1k scorer预算，监督式选择 regret：90.1337→91.0743（+0.9406，区间[0.6496,1.2399]）。它使用真实评分标签，不是RL。</li><li>冻结G后继续优化S带来更高已测分数；Qwen此前PDMS冻结S续训的+0.2019区间跨0，不把它当作已确认的普适增益。Alpamayo的短训S路线已超过92，不再机械等待100k。</li><li>额外 hard-pair、source-HQ保留、生成器hidden特征输入S、MoT的小规模试验没有一致的独立增益证据，当前正式主线保持Query，不把这些都算成已生效改进。</li></ul><h2>当前开发与纠正</h2><p>PDMS joint 已对同一次前向的全部64候选做原生评分和监督，WTA仅限制G几何匹配；top-k只用于辅助排序。EPDMS旧稀疏候选方案已停止扩展，两个基模均已补齐103275个可评分场景的全部64条原生真值及85196个有效相邻对。13个原生不可评分场景保留明确缺失，不伪造零分。小规模对照与完整103288场景后续训练分别列出；各方案实际训练和完整评测进度见下表。生成器梯度保持隔离。</p><p>Qwen全量同源对照中，原生评分图损失权重0.3→1，在相同新增3228步后EPDMS提升+0.2019分，按物理录制日志聚类的配对95%区间[+0.0876, +0.3148]。同一录制的时间片段归入同组。这是监督式scorer训练目标的改进，生成器和VLM冻结、输入仍为四帧；该区间反映场景日志差异，尚不是独立训练seed复现。</p><h3>完整103288场景训练池的后续实验</h3><p>3228步预算覆盖一遍主场景流；1000步短窗口访问32000个主场景，使用同一个完整训练池，不计为新完成一遍全量训练。</p><div class="scroll"><table><tr><th>基模</th><th>方案</th><th>状态</th><th>已更新/计划</th><th>500步 EPDMS</th><th>1000步 EPDMS</th><th>2000步 EPDMS</th><th>3228步 EPDMS</th></tr><tr><td>alpamayo</td><td>相邻对基线</td><td>complete</td><td>3228/3228</td><td>88.136</td><td>88.252</td><td>88.497</td><td>88.478</td></tr><tr><td>qwen</td><td>相邻对基线</td><td>complete</td><td>3228/3228</td><td>89.486</td><td>89.444</td><td>89.670</td><td>89.681</td></tr><tr><td>alpamayo</td><td>有向原生评分</td><td>complete</td><td>3228/3228</td><td>88.055</td><td>88.251</td><td>88.546</td><td>88.493</td></tr><tr><td>qwen</td><td>有向原生评分</td><td>complete</td><td>3228/3228</td><td>89.607</td><td>89.476</td><td>89.701</td><td>89.724</td></tr><tr><td>alpamayo</td><td>64候选比较</td><td>complete</td><td>3228/3228</td><td>88.177</td><td>88.331</td><td>88.568</td><td>88.448</td></tr><tr><td>qwen</td><td>64候选比较</td><td>complete</td><td>3228/3228</td><td>89.534</td><td>89.296</td><td>89.656</td><td>89.728</td></tr><tr><td>qwen</td><td>第2遍 / LR3e-6</td><td>complete</td><td>3228/3228</td><td>89.818</td><td>89.859</td><td>89.770</td><td>89.759</td></tr><tr><td>qwen</td><td>第2遍 / LR1e-5</td><td>complete</td><td>3228/3228</td><td>89.794</td><td>89.838</td><td>89.782</td><td>89.878</td></tr><tr><td>alpamayo</td><td>第2遍 / LR1e-5</td><td>complete</td><td>3228/3228</td><td>88.521</td><td>88.477</td><td>88.567</td><td>88.758</td></tr><tr><td>alpamayo</td><td>早期G查询 / 零信息对照</td><td>complete</td><td>3228/3228</td><td>88.522</td><td>88.494</td><td>88.573</td><td>88.720</td></tr><tr><td>qwen</td><td>早期G查询 / 零信息对照</td><td>complete</td><td>3228/3228</td><td>89.796</td><td>89.855</td><td>89.764</td><td>89.897</td></tr><tr><td>alpamayo</td><td>早期G查询 / 真实表征</td><td>complete</td><td>3228/3228</td><td>88.541</td><td>88.473</td><td>88.536</td><td>88.737</td></tr><tr><td>qwen</td><td>早期G查询 / 真实表征</td><td>complete</td><td>3228/3228</td><td>89.828</td><td>89.908</td><td>89.902</td><td>89.935</td></tr><tr><td>alpamayo</td><td>原生评分图 / 权重1</td><td>complete</td><td>3228/3228</td><td>88.355</td><td>88.590</td><td>88.569</td><td>88.738</td></tr><tr><td>qwen</td><td>原生评分图 / 权重1</td><td>complete</td><td>3228/3228</td><td>89.786</td><td>89.802</td><td>89.988</td><td>90.080</td></tr><tr><td>alpamayo</td><td>原生评分图 / 权重3</td><td>stopped_at_optimizer_boundary</td><td>1556/3228</td><td>87.869</td><td>88.057</td><td>待完成</td><td>待完成</td></tr><tr><td>qwen</td><td>原生评分图 / 权重3</td><td>complete</td><td>3228/3228</td><td>89.736</td><td>89.481</td><td>89.896</td><td>89.944</td></tr><tr><td>alpamayo</td><td>显式安全门控与质量分项组合</td><td>complete</td><td>3228/3228</td><td>88.408</td><td>88.458</td><td>88.520</td><td>88.743</td></tr><tr><td>qwen</td><td>显式安全门控与质量分项组合</td><td>complete</td><td>3228/3228</td><td>89.576</td><td>89.612</td><td>89.765</td><td>89.890</td></tr><tr><td>alpamayo</td><td>G查询投影LR1e-4 / 零信息 / 图权重1</td><td>complete</td><td>3228/3228</td><td>88.362</td><td>88.573</td><td>88.596</td><td>88.719</td></tr><tr><td>alpamayo</td><td>G查询投影LR1e-4 / 真实表征 / 图权重1</td><td>complete</td><td>3228/3228</td><td>88.529</td><td>88.515</td><td>88.728</td><td>88.884</td></tr><tr><td>alpamayo</td><td>最强G查询源模型 / 固定缓存条件标签</td><td>complete</td><td>3228/3228</td><td>88.728</td><td>88.503</td><td>88.891</td><td>89.020</td></tr><tr><td>alpamayo</td><td>最强G查询源模型 / 当前软策略条件标签</td><td>complete</td><td>3228/3228</td><td>88.663</td><td>88.822</td><td>88.989</td><td>89.139</td></tr><tr><td>alpamayo</td><td>G查询 / 固定条件 / 单帧总分软BCE</td><td>complete</td><td>3228/3228</td><td>88.784</td><td>88.840</td><td>89.088</td><td>89.087</td></tr><tr><td>alpamayo</td><td>G查询 / 当前软条件 / 两项总分软BCE</td><td>complete</td><td>3228/3228</td><td>88.730</td><td>88.920</td><td>89.087</td><td>89.054</td></tr><tr><td>alpamayo</td><td>当前软条件 / 短窗口LR1e-5</td><td>complete</td><td>1000/1000</td><td>88.607</td><td>89.093</td><td>—</td><td>—</td></tr><tr><td>alpamayo</td><td>当前软条件 / 短窗口LR3e-6</td><td>complete</td><td>1000/1000</td><td>88.960</td><td>89.112</td><td>—</td><td>—</td></tr><tr><td>alpamayo</td><td>当前硬选条件 / 短窗口LR1e-5</td><td>complete</td><td>1000/1000</td><td>88.686</td><td>89.046</td><td>—</td><td>—</td></tr><tr><td>alpamayo</td><td>保留Adam状态 / 原学习率下限1e-6</td><td>complete</td><td>1000/1000</td><td>89.193</td><td>89.135</td><td>—</td><td>—</td></tr><tr><td>alpamayo</td><td>保留完整状态 / 安全监督同源对照</td><td>complete</td><td>2000/2000</td><td>89.139</td><td>89.158</td><td>89.123</td><td>—</td></tr><tr><td>alpamayo</td><td>保留完整状态 / 额外安全分项BCE</td><td>complete</td><td>2000/2000</td><td>89.148</td><td>89.233</td><td>89.176</td><td>—</td></tr><tr><td>alpamayo</td><td>保留完整状态 / 不安全高分候选排序辅助</td><td>complete</td><td>2000/2000</td><td>89.224</td><td>89.124</td><td>89.217</td><td>—</td></tr><tr><td>alpamayo</td><td>保留完整状态 / 原生条件总分贪心排序辅助</td><td>complete</td><td>1000/1000</td><td>89.133</td><td>89.102</td><td>—</td><td>—</td></tr><tr><td>alpamayo</td><td>保留完整状态 / 高选轨损失场景混合抽样</td><td>complete</td><td>1000/1000</td><td>89.197</td><td>89.097</td><td>—</td><td>—</td></tr><tr><td>alpamayo</td><td>保留完整状态 / EC支路共享特征梯度隔离</td><td>complete</td><td>1000/1000</td><td>89.116</td><td>89.200</td><td>—</td><td>—</td></tr><tr><td>alpamayo</td><td>点级原生视觉 / 同结构零信息对照</td><td>complete</td><td>1000/1000</td><td>89.190</td><td>89.267</td><td>—</td><td>—</td></tr><tr><td>alpamayo</td><td>点级原生视觉 / 真实图像特征</td><td>complete</td><td>1000/1000</td><td>89.199</td><td>89.246</td><td>—</td><td>—</td></tr></table></div><p>这些阶段只更新Scorer；64候选比较对照从相同基线初始化一个零输出残差块，保持数据、损失、源权重、seed及预算相同，复用完整目标缓存。已完成的结果见表，尚未建立独立有效性结论。</p><p>新增早期G查询表征对照：将本场景每条候选的冻结生成器hidden与其全局均值拼接，经零输出初始化的投影后，加到scorer的坐标查询上，再读取语义和视觉特征。同结构零信息对照接收全零特征；同时保留无分支续训参考。两基模均用103288场景、seed43、B64、LR1e-5和3228步预算。S梯度不进入G，不增加在线VLM前向；有无性能收益以完整12146场景评测判断。</p><p>另增加两基模各两组评分损失强度对照：在同一个完整首轮检查点上，将原生评分图的期望选择损失权重从0.3分别提高到1和3，保留全部64候选的总分、分项和舒适性监督。数据、原结构、seed、学习率、温度和单遍预算保持相同；这只检验监督式选轨目标的权重，不更新生成器或VLM，不采用RL。未完成的评测不提供预测成绩。</p><p>新增两基模的显式分项组合读出对照：由预测的碰撞、区域、方向、红灯合规性形成安全门控，与预测的进展、TTC、车道、历史舒适性及EC加权组合。原生单帧总分损失直接监督这一组合结果；全部64候选的分项和条件总分监督继续保留。数据、源权重、学习率、seed及3228步上限与无新表征续训参考相同。只使用原有四帧观测，不读取上一样本或额外策略记忆，尚未宣称性能提升。</p><p>Alpamayo新增两组较快学习的G查询投影对照：主scorer仍为LR1e-5，仅该零输出初始化投影用LR1e-4；在评分图权重1下比较全零与真实冻结G表征。两组均复用完整本地观测与真实64候选标签。该比较检验新设置下的信息贡献，不能单独归因为学习率变化；以完整Navtest判断。</p><p class="note">训练中断记录：worker-6曾受外部GPU进程树批量终止影响，另有15个模型启动显存不足；58个确认退出分片已迁入稳定节点并保留223个完成场景。worker-6新GPU派发暂缓，后台GPU采集已停。旧三组条件监督短训均正常完成，当前两组G查询组合训练在zt5运行；Qwen-E的NavSafe已在worker4 GPUs2,5启动。。退出状态与恢复文件均保留；未完成训练不计为已完成。</p><h3>Alpamayo条件标签更新对照</h3><p>从同一全量训练父模型step16684继续1000步，对比固定缓存参考策略条件标签、当前上一帧硬选轨条件标签、当前上一帧软选轨条件标签。三组条件监督均覆盖16个相邻当前场景的全部64候选；单帧总分与分项在每个可评分场景覆盖全部64候选，满批为4096，原生不可评分样本继续保留掩码。标签来自已有原生64×64配对评分，构造目标时隔离梯度；评分图目标保留两端梯度，G与VLM冻结。这是短窗口诊断，不表示完成新一遍103288训练，也不直接计入正式达标模型。</p><div class="scroll"><table><tr><th>条件目标</th><th>状态</th><th>新增步数</th><th>500步完整EPDMS</th><th>1000步完整EPDMS</th></tr><tr><td>parent_pair</td><td>complete</td><td>1000/1000</td><td>88.544</td><td>88.666</td></tr><tr><td>current_argmax</td><td>complete</td><td>1000/1000</td><td>88.592</td><td>88.771</td></tr><tr><td>current_soft</td><td>complete</td><td>1000/1000</td><td>88.664</td><td>88.834</td></tr></table></div><p>后续两组从实际最优88.8837的G查询表征模型继续，保留已经学到的投影，比较固定缓存条件标签与当前软策略条件标签。两组训练参数LR均为1e-5，图目标权重1，先评估500/1000步，上限3228步；可依据实际增益提前结束，较早的完整原始检查点仍可采用。</p><p>另有两组同源总分损失对照：固定条件分支只把单帧总分Huber改为软标签BCE；当前软条件分支把单帧与条件总分均改为软标签BCE。对应参考模型、数据、学习率和调度保持相同，仍监督全部64候选。用于检验高置信度误判的梯度饱和；梯度增大不是性能增益，实际收益等待完整Navtest。两组运行在worker-4 GPU2和5，NativeFiles观测用8个I/O读取线程，未复制637GB观测缓存。</p><p>条件标签完整同预算对照：当前软策略相对固定缓存条件的EPDMS变化为+0.1191分，44个物理录制日志配对95%区间[+0.0171, +0.2238]；这是单训练seed结果，不是独立多seed复现。</p><p>新增两组学习率短窗口：从已完整评测EPDMS89.1392的原始19912步权重开始，两组均显式新建AdamW阶段，比较全scorer学习率1e-5与3e-6。其余配置相同，seed45，最多1000步，500/1000步做完整Navtest；不自动延长，不计作新的一遍全量训练。worker-4 GPU6/7与现有独立闭环任务共享，生成器和VLM保持冻结。</p><p>另在zt5 GPU0运行同源、同seed、同1e-5学习率的1000步硬选条件对照：将条件目标由当前软分布的EC期望改为当前argmax对应列，仍覆盖全部64候选并隔离标签梯度。它与worker-4 LR1e-5软条件组比较，检验条件监督是否更贴近实际贪心选轨；复用zt5已有原始BF16观测缓存，不增加标签或推理输入。</p><p>新增保留训练状态的短续训：从19912步的完整恢复快照继续，保留AdamW、原seed44、RNG及主场景/相邻对游标，沿原cosine下限1e-6最多再更新1000步。使用已有constant continuation tail，不重新warmup；原阶段相对16684的步数与本次新增步数分别记录。这与fresh-Adam/seed45组同时改变优化器、采样状态和学习率历史，不作为单因素学习率对照，也不自动延长。</p><p>另有最多1000步的条件总分排序对照：从相同20912步完整状态恢复，在原损失上增加权重0.1的辅助项。对每个相邻当前场景，用当前上一帧贪心选择对应的原生EC列构造全部64候选的条件总分，让真实更好的候选胜过模型当前选择；标签构造隔离梯度，部署不增加上一样本输入。它针对安全排序辅助可能牺牲进展与跨帧舒适性的现象，仍需完整Navtest验证。</p><p>该条件贪心排序对照已完成完整Navtest：500步89.1328、1000步89.1019，分别低于同预算对照89.1390、89.1579。当前不延长、不纳入有效改进。</p><p>新增难场景抽样对照：在既有4096个Navtrain诊断场景中，按父模型真实选轨损失选出1024个场景；该子集平均损失20.49分，整组5.85分。保留103288场景训练池，每步32个主场景中24个均匀抽样、8个难例；16个相邻对中12个均匀、4个难例。保留20912步Adam/RNG与1e-6学习率下限，最多新增1000步，在500/1000步完整评测。没有新增评分或使用Navtest标签；难例来自训练集已见诊断子集，不代表全103288场景挖掘。所有被抽中场景仍监督全部64候选，1000步不能算新的一遍完整训练。</p><p>另有1000步梯度隔离对照：EC/跨帧舒适性打分支路接收detach后的共用隐藏表征，其读出头继续学习；其他打分支路仍更新共用场景及轨迹表征。输入、前向打分公式、全部64候选标签、优化器和采样状态与同源对照一致，用于检验EC任务的梯度干扰。500/1000步完整评测，不自动延长。</p><p>上述两组完整终点已齐：难场景抽样500/1000步为89.1974/89.0970；EC支路梯度隔离为89.1161/89.2000。原同源均匀抽样对照为89.1390/89.1579。两组均未超过当时89.2333原始权重，不延长、不列入已确认有效的改进。后续结合完整候选原生评分，选择表征或生成端的改进方向。</p><p>点级视觉表征对照：从EPDMS89.2333的21912步原始权重出发，在成熟scorer的隐藏表征上增加64×8个轨迹点查询，读取既有1152个当前原生视觉token，再融合回每条候选。真实组读取图像内容；同结构零信息组保留相机/时间/空间身份、点查询和FF容量，只有新增读取路径的图像内容归零，原视觉分支保留。两组均新建匹配AdamW阶段、seed46，原参数峰值LR1e-6、新分支1e-4，50步warmup后cosine衰减到10%；使用全103288场景池，实际完成1000步，500/1000步均完整Navtest。使用激活重计算控制显存；G和VLM冻结，全部64候选原生监督保持，未新增图像、编码或模拟评分。这与旧语义waypoint及额外DINO全局分支不同。</p><p>该对照已完成：真实图像组500/1000步为89.1992/89.2464，零信息组为89.1896/89.2668。1000步真实组减零信息组为−0.0204分，44个物理录制聚类的配对95%区间[−0.0635,+0.0201]。没有证据表明这次直接增加点级图像读取改善了选轨；零信息组89.2668仅作为当前最高已测原始检查点，不能把它的分数归功于新增视觉信息。两组均不自动延长，仍未达到Alpamayo EPDMS>90目标。</p><p>总分损失对照最终结果已齐：固定条件Huber 89.0201，固定条件单帧BCE 89.0870；当前软条件Huber 89.1392，当前软条件双BCE 89.0538。BCE两组终点均未超过当前最优，暂保留Huber；这不证明BCE在其他配置下一定无效。</p><p>worker-6捕获到外部脚本枚举GPU进程及启动树后批量终止任务；另有模型启动显存不足，原因分别保留。58个确认已退出的分片已重新安排到稳定节点，保留223个已完成场景及原重试记录。worker-6新GPU派发继续暂缓，后台采集只覆盖实际承载GPU工作的容器。</p><p>NavSafe计划在worker-4与zt5共16张卡逐步派发：现有HUGSIM场景保留，自然结束后释放对应资源。每卡最多一个NuRec评测，默认一个独立HUGSIM；明确记录的低均值卡最多两个，另保留已运行的scorer训练。所有新增进程仍需通过实时显存、CPU及进程归属检查；计划卡数不代表已全部启动，压力脚本不与真实任务混用。</p><h3>安全分项诊断与新训练对照</h3><p>使用既有4096个Navtrain诊断场景、完整原生64候选真值及3569个相邻对。这些场景已被父模型训练见过，不是完整Navtest或独立泛化证据。对三个检查点，直接用预测安全门限制或重加权总分没有稳定收益；模型选中的真实零安全门候选，其预测安全门仍约0.88，提示需改善安全识别和错误排序。使用真实门值的事后反事实仅用于诊断，不是可部署方法或正式成绩。</p><p>据此新增三组严格同源训练：从20912步完整恢复状态开始，保留AdamW、seed44、RNG、游标和1e-6学习率下限，比较原损失、额外安全分项BCE（权重1）、不安全高分候选排序辅助（权重0.3）。主总分与分项监督仍覆盖全部64候选；只有额外排序项关注预测top8中的真实零安全门候选，对比全部高质量安全候选。G与VLM冻结，最多新增2000步，500/1000/2000步均完整评测，不自动延长。</p><p>三组已全部训练和评测完成：安全BCE在1000步得到本组最高EPDMS89.2333，比匹配对照高0.0754分，44个物理录制配对95%区间[0.0078,0.1460]；2000步回落至89.1756。安全排序辅助2000步89.2174，改善碰撞/道路合规但损失进展及跨帧舒适性。保留早期原始检查点，不自动延长；以上为单seed、多检查点比较，不能当成独立复现。</p><p>Alpamayo冻结观测的本地张量缓存：complete，103288/103288场景。仅复制既有特征并保留原BF16数值，不重编码、重评分或改变训练标签；实际换用以各训练recipe为准。这是I/O优化，不计为算法性能增益。</p><p>Alpamayo候选质量诊断：complete_hindsight_candidate_diagnostic，已记录12146/12146场景。复用既有64候选，用原生反应式V2和相邻EC分析生成器覆盖、选轨误差与几何差异。这些Navtest诊断标签不进入训练；单帧oracle不是EPDMS，事后全链最优也不是可部署模型成绩，未完成时不报告均分。</p><h3>完整64候选集合：生成质量与选轨差距</h3><p>固定Alpamayo G2k候选，参考选择器为14456步原始模型，正式EPDMS88.5897。下列事后统计需要全部原生真值，用于确定后续改进方向，不计入模型成绩表。</p><div class="scroll"><table><tr><th>诊断指标</th><th>值</th></tr><tr><td>全部64候选的平均单帧分</td><td>43.7887</td></tr><tr><td>单帧逐场景oracle</td><td>98.4843</td></tr><tr><td>参考选择器所选单帧分</td><td>90.3130</td></tr><tr><td>所选单帧平均损失</td><td>8.1713</td></tr><tr><td>全链事后EPDMS上界</td><td>97.0750</td></tr><tr><td>存在完全安全候选的场景比例（%）</td><td>99.4813</td></tr><tr><td>近优高分候选平均条数</td><td>12.5189</td></tr><tr><td>近优候选平均两两ADE（米）</td><td>2.1053</td></tr></table></div><p>高分定义为原生单帧分≥90，近优定义为距该场景oracle不超过1分。几何ADE在9765个至少有两条近优高分候选的场景中计算。</p><p>跨帧候选查询连续性：全部候选边EC 18.15%；相同query编号EC 42.08%；双端单帧≥90分候选边EC 36.32%；双端高分且同query编号EC 52.00%；编号连续性需与几何质量及原生分数结合判断，编号本身不能证明驾驶策略。</p><p>混合配对密度包含不同驾驶模式，不能单独证明生成器连续性差。双端已有高分候选的9374个相邻对中，93.32%存在至少一条高分相容边。按全相邻对中高分候选出现次数统计，69.29%的当前候选有高分相容前驱，78.71%的上一帧候选有高分相容后继。</p><p>参考14456步模型的6564组双端高分选轨中，1117组互不相容；其中855组可在保持一侧选择不变时，找到另一侧的高分相容替换。局部可替换性不能直接推出完整因果策略的可达成绩；这些指标支持优先研究模式匹配和候选区分，同时继续分析候选集的稳健性。</p><h3>成熟scorer的完整候选排序诊断</h3><p>复用同一个固定生成器的12146×64原生候选真值及完整模型预测，没有新增GPU前向或仿真。这里的单帧质量去掉了相邻计划EC，不等同于EPDMS。</p><div class="scroll"><table><tr><th>模型</th><th>正式EPDMS</th><th>所选单帧质量</th><th>单帧选轨损失</th><th>选中零安全门场景</th><th>EC</th><th>前2真值择优</th><th>前4真值择优</th></tr><tr><td>源模型21912步</td><td>89.233</td><td>90.574</td><td>7.910</td><td>462</td><td>80.508</td><td>93.228</td><td>95.390</td></tr><tr><td>点级零信息对照 / 新增1000步</td><td>89.267</td><td>90.574</td><td>7.910</td><td>467</td><td>80.896</td><td>93.265</td><td>95.383</td></tr><tr><td>点级真实视觉 / 新增1000步</td><td>89.246</td><td>90.556</td><td>7.928</td><td>470</td><td>80.867</td><td>93.248</td><td>95.397</td></tr></table></div><p>前2/前4真值择优需要读取标签，只表示排序前列的高质量候选覆盖，不是可部署成绩。三组所选单帧质量均约90.56–90.57，明显低于固定候选集98.48的单帧oracle；这支持继续研究候选区分与安全识别。它不证明单独改变scorer即可达到该oracle，也不排除生成质量需要改善。当前点级视觉读取没有缩小这一差距；下一步考虑引入观测相机标定形成轨迹点与图像区域的几何关联，尚未取得该设计的训练结果。</p><p class="note">新增加速缓存曾遗漏占用对象ID，可能合并形状相同的不同对象；现已修正并通过原生占用图验证。此前未启用缓存的标签继续复用，可能受影响的标签在独立目录重算。旧16k对照已从正式模型选择中排除，由修正版对照替代。表中P基线和原始E父模型不受这项缓存改动影响。</p><h3>当前全64原生标签的小规模对照</h3><div class="scroll"><table><tr><th>基模</th><th>训练场景</th><th>打分形式</th><th>候选交互K</th><th>观测几何</th><th>当前车辆查询数</th><th>车辆辅助权重</th><th>单帧regret权重</th><th>条件排序KL权重</th><th>训练温度</th><th>上一帧条件</th><th>初始LR</th><th>实际更新</th><th>状态</th><th>500步 EPDMS</th><th>1000步 EPDMS</th></tr><tr><td>qwen</td><td>16384</td><td>分项组合</td><td>0</td><td>无</td><td>0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.05</td><td>候选库原选择</td><td>3e-06</td><td>1000/1000</td><td>complete</td><td>89.19</td><td>89.13</td></tr><tr><td>qwen</td><td>16384</td><td>分项组合</td><td>0</td><td>无</td><td>0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.05</td><td>候选库原选择</td><td>1e-05</td><td>1000/1000</td><td>complete</td><td>89.24</td><td>89.21</td></tr><tr><td>alpamayo</td><td>16384</td><td>分项组合</td><td>0</td><td>无</td><td>0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.05</td><td>候选库原选择</td><td>3e-06</td><td>1000/1000</td><td>complete</td><td>87.81</td><td>87.89</td></tr><tr><td>alpamayo</td><td>16384</td><td>分项组合</td><td>0</td><td>无</td><td>0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.05</td><td>候选库原选择</td><td>1e-05</td><td>1000/1000</td><td>complete</td><td>87.87</td><td>88.00</td></tr><tr><td>qwen</td><td>16384</td><td>分项组合</td><td>0</td><td>无</td><td>0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.05</td><td>当前固定E父模型的选择</td><td>1e-05</td><td>1000/1000</td><td>complete</td><td>89.25</td><td>89.25</td></tr><tr><td>alpamayo</td><td>16384</td><td>分项组合</td><td>0</td><td>无</td><td>0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.05</td><td>当前固定E父模型的选择</td><td>1e-05</td><td>1000/1000</td><td>complete</td><td>87.79</td><td>87.97</td></tr><tr><td>qwen</td><td>16384</td><td>直接条件总分</td><td>0</td><td>无</td><td>0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.05</td><td>当前固定E父模型的选择</td><td>1e-05</td><td>1000/1000</td><td>complete</td><td>89.34</td><td>89.21</td></tr><tr><td>alpamayo</td><td>16384</td><td>直接条件总分</td><td>0</td><td>无</td><td>0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.05</td><td>当前固定E父模型的选择</td><td>1e-05</td><td>1000/1000</td><td>complete</td><td>87.75</td><td>87.91</td></tr><tr><td>qwen</td><td>16384</td><td>分项组合</td><td>0</td><td>无</td><td>0</td><td>0.0</td><td>0.3</td><td>0.0</td><td>0.05</td><td>当前固定E父模型的选择</td><td>1e-05</td><td>1000/1000</td><td>complete</td><td>89.26</td><td>89.22</td></tr><tr><td>alpamayo</td><td>16384</td><td>分项组合</td><td>0</td><td>无</td><td>0</td><td>0.0</td><td>0.3</td><td>0.0</td><td>0.05</td><td>当前固定E父模型的选择</td><td>1e-05</td><td>1000/1000</td><td>complete</td><td>87.88</td><td>88.07</td></tr><tr><td>qwen</td><td>16384</td><td>分项组合</td><td>0</td><td>无</td><td>0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.01</td><td>当前固定E父模型的选择</td><td>1e-05</td><td>1000/1000</td><td>complete</td><td>89.24</td><td>89.13</td></tr><tr><td>alpamayo</td><td>16384</td><td>分项组合</td><td>0</td><td>无</td><td>0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.01</td><td>当前固定E父模型的选择</td><td>1e-05</td><td>1000/1000</td><td>complete</td><td>87.76</td><td>87.84</td></tr><tr><td>qwen</td><td>16384</td><td>分项组合</td><td>0</td><td>无</td><td>0</td><td>0.0</td><td>0.0</td><td>0.3</td><td>0.05</td><td>当前固定E父模型的选择</td><td>1e-05</td><td>1000/1000</td><td>complete</td><td>86.68</td><td>86.47</td></tr><tr><td>alpamayo</td><td>16384</td><td>分项组合</td><td>0</td><td>无</td><td>0</td><td>0.0</td><td>0.0</td><td>0.3</td><td>0.05</td><td>当前固定E父模型的选择</td><td>1e-05</td><td>1000/1000</td><td>complete</td><td>86.26</td><td>86.18</td></tr><tr><td>qwen</td><td>32000</td><td>分项组合</td><td>0</td><td>无</td><td>0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.05</td><td>候选库原选择</td><td>1e-05</td><td>1000/1000</td><td>complete</td><td>89.29</td><td>89.28</td></tr><tr><td>alpamayo</td><td>32000</td><td>分项组合</td><td>0</td><td>无</td><td>0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.05</td><td>候选库原选择</td><td>1e-05</td><td>1000/1000</td><td>complete</td><td>87.96</td><td>88.02</td></tr><tr><td>qwen</td><td>32000</td><td>分项组合</td><td>64</td><td>无</td><td>0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.05</td><td>候选库原选择</td><td>1e-05</td><td>1000/1000</td><td>complete</td><td>89.35</td><td>89.25</td></tr><tr><td>alpamayo</td><td>32000</td><td>分项组合</td><td>64</td><td>无</td><td>0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.05</td><td>候选库原选择</td><td>1e-05</td><td>1000/1000</td><td>complete</td><td>87.75</td><td>88.08</td></tr><tr><td>qwen</td><td>32000</td><td>分项组合</td><td>0</td><td>actual</td><td>0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.05</td><td>候选库原选择</td><td>1e-05</td><td>1000/1000</td><td>complete</td><td>89.30</td><td>89.28</td></tr><tr><td>qwen</td><td>32000</td><td>分项组合</td><td>0</td><td>zero</td><td>0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.05</td><td>候选库原选择</td><td>1e-05</td><td>1000/1000</td><td>complete</td><td>89.32</td><td>89.31</td></tr><tr><td>alpamayo</td><td>32000</td><td>分项组合</td><td>0</td><td>actual</td><td>0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.05</td><td>候选库原选择</td><td>1e-05</td><td>1000/1000</td><td>complete</td><td>87.98</td><td>88.04</td></tr><tr><td>alpamayo</td><td>32000</td><td>分项组合</td><td>0</td><td>zero</td><td>0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.05</td><td>候选库原选择</td><td>1e-05</td><td>1000/1000</td><td>complete</td><td>87.95</td><td>88.05</td></tr><tr><td>alpamayo</td><td>32000</td><td>分项组合</td><td>0</td><td>无</td><td>32</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.05</td><td>候选库原选择</td><td>1e-05</td><td>1000/1000</td><td>complete</td><td>87.98</td><td>88.01</td></tr><tr><td>alpamayo</td><td>32000</td><td>分项组合</td><td>0</td><td>无</td><td>32</td><td>0.1</td><td>0.0</td><td>0.0</td><td>0.05</td><td>候选库原选择</td><td>1e-05</td><td>1000/1000</td><td>complete</td><td>87.91</td><td>88.00</td></tr><tr><td>alpamayo / 对象分支梯度隔离</td><td>32000</td><td>分项组合</td><td>0</td><td>无</td><td>32</td><td>0.1</td><td>0.0</td><td>0.0</td><td>0.05</td><td>候选库原选择</td><td>1e-05</td><td>1000/1000</td><td>complete</td><td>87.95</td><td>87.98</td></tr><tr><td>alpamayo / 协调单选</td><td>32000</td><td>分项组合</td><td>0</td><td>无</td><td>0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.05</td><td>候选库原选择</td><td>1e-05</td><td>1000/1000</td><td>complete</td><td>87.77</td><td>87.55</td></tr><tr><td>alpamayo / 近优集合</td><td>32000</td><td>分项组合</td><td>0</td><td>无</td><td>0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.05</td><td>候选库原选择</td><td>1e-05</td><td>1000/1000</td><td>complete</td><td>87.66</td><td>87.13</td></tr><tr><td>qwen / 协调单选</td><td>32000</td><td>分项组合</td><td>0</td><td>无</td><td>0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.05</td><td>候选库原选择</td><td>1e-05</td><td>1000/1000</td><td>complete</td><td>88.28</td><td>88.08</td></tr><tr><td>qwen / 近优集合</td><td>32000</td><td>分项组合</td><td>0</td><td>无</td><td>0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.05</td><td>候选库原选择</td><td>1e-05</td><td>1000/1000</td><td>complete</td><td>88.33</td><td>88.16</td></tr></table></div><p>当前包括四组LR/覆盖对照、两组上一帧条件对照、两组直接条件总分读出对照、两组原生单帧选轨regret辅助损失对照、两组训练温度0.01对照、两组条件排序KL对照，以及两组扩大场景覆盖的对照。同一基模内沿用原始父模型、B64和1000步；大多数对照使用16384场景，扩大覆盖对照使用共同32000场景，包含原16384场景，在相同预算下完成一个主样本遍历。直接总分方案同时改变读出形式与该头的初始化；单帧regret仅新增权重0.3的监督损失；温度方案仅改变选轨regret温度；条件排序KL仅新增权重0.3的场景内候选分布监督，标签和预测温度均为0.05。扩大覆盖方案保留原损失。部署仍为argmax。500/1000步检查点分别评测完整12146场景Navtest V1/V2，未完成项不提供部分均分。小规模后续训练所得分数单列，不能冒充全量103288场景训练的最终成绩。</p><p>另完成两个全64候选交互小规模对照：在相同32000场景、9680相邻对、原始父模型与损失配置下，只增加一个候选比较残差块。全部64个候选参与交互并继续接受原生标签监督；部署只读取当前观测和候选表征。新分支从零输出开始，生成器与VLM保持冻结。小规模收益约0.06分，尚不充分；已启动103288场景的同源对照验证，不能提前计为有效改进。</p><p>新增四组当前观测几何对照：Qwen与Alpamayo分别比较相同位置适配器接收实际相机射线特征或全零输入。同用32000场景、全部64候选原生监督和1000步预算。该特征只编码当前相机标定及名义平地位置，不能当作实测深度；不更新VLM或生成器。未完成的完整Navtest结果保持空缺。</p><p>当前相机射线的8个完整EPDMS检查点已全部完成：实际几何相对同容量零输入，没有稳定增益；正式全量后续训练保持原设计，不增加该分支。</p><p>新增两组Alpamayo当前车辆对象表征对照，后台调度状态：complete；当前车辆标签已提交32000/32000个场景。两组均保留64条轨迹、32个独立车辆查询，比较车辆辅助监督权重0与0.1；G和VLM冻结，只读当前观测。标签只用于辅助损失，不作为推理输入；尚未训练或评测的阶段不提供成绩。</p><p>完整103288场景的车辆辅助标签准备：103288/103288个场景。已复用32000场景；13个明确不可评分场景使用整场景辅助损失掩码，不作为背景负样本。该标签准备不等同于新模型已经完成全量训练，也不代表Navtest分数提升。</p><p>车辆辅助监督的四个完整EPDMS检查点已全部完成：87.91–88.01，没有稳定收益，当前版本不加入全量主线。</p><p>新增对象分支梯度隔离对照：同源32k数据、相同前向结构和辅助权重0.1，只隔离该分支回到共享语义/视觉特征的梯度；直接scorer训练保持。该控制同时阻断对象分支的辅助梯度与打分梯度，不能解释成只移除辅助梯度。</p><p>新增跨帧候选选择监督：使用同一32k训练图的原生64候选标签和9680条相邻边，对比单个协调teacher选择与近优候选集合的概率质量监督，辅助权重均为0.02。只在有相邻边的节点施加额外teacher损失，基础评分仍学习每批全部4096个候选标签；teacher不作为推理输入。集合成员资格本身不保证联合选轨兼容，原有相邻对regret损失继续保留。</p><p>Qwen与Alpamayo的上述四组训练及500/1000步完整Navtest均已完成；两种额外teacher监督都没有改善匹配基线的EPDMS，不继续扩展到全量。对象分支梯度隔离也未呈现稳定收益。</p><p>两组完整103288场景的有向原生评分期望损失对照保持同一生成器、打分器结构、数据、B64与3228步预算；将权重0.3的对称相邻对代理损失替换为按官方EC=0/1评分值构造的有向图期望代价。它是基于全部候选标签的监督损失，训练时对选择概率求期望，部署仍为单次前向argmax；训练期望值不是官方EPDMS评测分数。该组及后续权重对照的完整实测结果已列入前表。</p><p>全量主样本仍为103288场景，13个原生不可评分场景保留缺失掩码；时序采样池从85216个原始相邻对中排除涉及这些场景的20个不可评分对，保留85196个有效相邻对。训练和目标打包共用这一规则，未把缺失标签设为零。</p><p>温度对照四个完整检查点已全部完成。训练温度0.01相对0.05的EPDMS差值：qwen500步 -0.008；qwen1000步 -0.115；alpamayo500步 -0.030；alpamayo1000步 -0.128。本轮未观察到收益，当前全量后续训练保留0.05；不继续扩展0.01对照。该结论限于本次单seed配置。</p><p>按日志配对的2000次聚类重采样显示，500/1000步四个“自身父模型条件减候选库条件”的95%区间都跨0；现阶段没有足够证据统一改用自身父模型条件。这是单seed检查点比较，不代表训练多seed复现。</p><h3>Qwen scorer机制诊断：训练留出场景</h3><p>4096个当前场景、1651个相邻对，排除在新增16384场景适配之外；父模型已使用完整Navtrain。以下指标用于解释校准、选轨质量与连续性的取舍，正式完整Navtest结果见上表。</p><div class="scroll"><table><tr><th>方案/新增步数</th><th>全64单帧MAE</th><th>所选单帧质量</th><th>自身上一帧EC</th><th>当前条件效用</th></tr><tr><td>factorized_500</td><td>15.621</td><td>93.372</td><td>82.495</td><td>92.096</td></tr><tr><td>direct_500</td><td>15.464</td><td>93.767</td><td>80.254</td><td>92.224</td></tr><tr><td>single_regret03_500</td><td>16.120</td><td>93.615</td><td>80.981</td><td>92.125</td></tr><tr><td>factorized_1000</td><td>15.466</td><td>93.585</td><td>82.617</td><td>92.351</td></tr><tr><td>direct_1000</td><td>15.265</td><td>93.773</td><td>80.497</td><td>92.288</td></tr><tr><td>single_regret03_1000</td><td>16.039</td><td>93.709</td><td>81.163</td><td>92.242</td></tr></table></div><p>单帧regret对照在1000步将所选单帧质量93.585提高到93.709，同时相邻EC82.617降到81.163，说明候选质量与跨帧协调需要共同优化。回归MAE并不单独决定选轨质量。</p><p>同一留出相邻对上，分项组合1000步模型的平衡相邻对效用：训练温度0.05的软选择为88.359，贪心选择为92.203；温度0.01的软选择为91.325。这是训练代理目标的诊断，正温度后处理保持argmax不变。已据此开展重新训练的温度对照，正式结果见上表；软选择代理数值本身不代表Navtest提升。</p><h3>候选覆盖、排序与几何差异：训练留出诊断</h3><p>4096个场景未用于新增16k适配，父模型已见过完整Navtrain。64候选平均原生单帧质量为63.07，真值最优候选平均为99.18；每场景平均20.18条候选距本场景最优值不超过1分。在oracle至少90且有多条近优候选的3676个场景中，近优候选的平均成对XY距离为1.801米。该距离取8个规划时刻的平均，只说明几何分离。</p><div class="scroll"><table><tr><th>方案</th><th>实际所选单帧质量</th><th>前4真值择优</th><th>前8真值择优</th><th>全64真值最优</th><th>前8平均成对XY距离/米</th></tr><tr><td>factorized_1000</td><td>93.585</td><td>96.171</td><td>97.327</td><td>99.180</td><td>1.386</td></tr><tr><td>direct_1000</td><td>93.773</td><td>96.427</td><td>97.518</td><td>99.180</td><td>1.402</td></tr><tr><td>single_regret03_1000</td><td>93.709</td><td>96.375</td><td>97.424</td><td>99.180</td><td>1.396</td></tr></table></div><p>前K真值择优读取候选标签，是回顾性覆盖诊断，不是可部署策略或Navtest成绩。候选平均质量、近优覆盖和几何多样性应分别观察；当前候选库同时存在低质量长尾和多条几何分离的近优方案。</p><p>分项组合1000步模型中，预测前两名分差最低与最高四分位的真实选轨损失分别为4.21和7.46分；此处较大预测分差没有对应较低误差，不能单凭分差判断可靠性。相邻对代理效用从贪心92.20到只改一侧的真值最优97.13，两侧联合真值最优为98.70；这分解了单帧排序与跨帧协调的剩余空间，不替代官方EPDMS。</p><p>本轮短训对照包括直接预测条件总分、原生单帧选轨regret和条件排序KL辅助损失，保留回归、分项和EC辅助监督，最终按完整EPDMS选择模型。全量原生64候选标签已完成，继续进行103288场景的scorer后续训练。每批64个观测样本、每个样本64候选，完整可评分批次有4096个真实候选标签；未知标签维持掩码。部署仍只读四帧观测和64候选，不读取上一样本输入或真值。持续开发以完整Navtest为先，达标E检查点优先补齐其他数据集评测。</p><details><summary>原始权重、结果路径和完整分项 JSON</summary><pre>{
+  &quot;observed_unix&quot;: 1796214268.2728555,
+  &quot;observed_Beijing&quot;: &quot;2026-12-02T20:24:28.272856+08:00&quot;,
   &quot;models&quot;: [
     {
       &quot;model&quot;: &quot;Qwen-P&quot;,
@@ -275,13 +275,20 @@
           &quot;stage_two_scenes&quot;: 5462
         },
         &quot;navsafe&quot;: {
-          &quot;status&quot;: &quot;unfinished&quot;,
-          &quot;queue_state&quot;: &quot;running&quot;,
-          &quot;result_file&quot;: null,
-          &quot;committed_episode_status_counts&quot;: {
-            &quot;scored&quot;: 248
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;queue_state&quot;: &quot;complete&quot;,
+          &quot;result_file&quot;: &quot;/mnt/project/DriveVLA-M0/artifacts/qwen_drive_64_wta_20261128/formal_Qwen_E_nativeAll64_LR1e5_S1epoch_full103288_ownerV2_epoch2_nativeGraphweight1_20261201/evaluations/step_111456/navsafe/VALIDATION.json&quot;,
+          &quot;scenes_valid&quot;: 280,
+          &quot;scenes_expected&quot;: 280,
+          &quot;full_dataset&quot;: true,
+          &quot;protocol&quot;: &quot;official NavSafe benchmark; auto edits; native NuRec; seed0; replan5frames at10Hz; official scored/excluded accounting&quot;,
+          &quot;metrics100&quot;: {
+            &quot;driving_score&quot;: 70.917925,
+            &quot;success_rate&quot;: 58.214285714285715,
+            &quot;comfort&quot;: 89.48695340501793
           },
-          &quot;expected&quot;: 280
+          &quot;scored&quot;: 280,
+          &quot;excluded&quot;: 0
         },
         &quot;hugsim&quot;: {
           &quot;status&quot;: &quot;passed&quot;,
@@ -321,46 +328,46 @@
     },
     {
       &quot;model&quot;: &quot;Alpamayo-E&quot;,
-      &quot;variant&quot;: &quot;formal_Alpamayo2Edge_E_nativeAll64_safetyControl_gateAux1_retainedState_fullPool_S2k_20261202&quot;,
-      &quot;step&quot;: 21912,
+      &quot;variant&quot;: &quot;formal_Alpamayo2Edge_E_nativeAll64_waypointVisual_zero_fromS21912_fullPool_S1k_20261202&quot;,
+      &quot;step&quot;: 22912,
       &quot;benchmarks&quot;: {
         &quot;navtest_v1&quot;: {
           &quot;status&quot;: &quot;passed&quot;,
           &quot;queue_state&quot;: &quot;complete&quot;,
-          &quot;result_file&quot;: &quot;/mnt/project/DriveVLA-M0/artifacts/qwen_drive_64_wta_20261128/formal_Alpamayo2Edge_E_nativeAll64_safetyControl_gateAux1_retainedState_fullPool_S2k_20261202/evaluations/step_021912/navtest_v1/VALIDATION.json&quot;,
+          &quot;result_file&quot;: &quot;/mnt/project/DriveVLA-M0/artifacts/qwen_drive_64_wta_20261128/formal_Alpamayo2Edge_E_nativeAll64_waypointVisual_zero_fromS21912_fullPool_S1k_20261202/evaluations/step_022912/navtest_v1/VALIDATION.json&quot;,
           &quot;scenes_valid&quot;: 12146,
           &quot;scenes_expected&quot;: 12146,
           &quot;full_dataset&quot;: true,
           &quot;protocol&quot;: &quot;canonical full-reference NAVSIM V1; executed eight0.5s poses; forty0.1s tracking; all requested scenes retained&quot;,
           &quot;metrics100&quot;: {
-            &quot;no_at_fault_collisions&quot;: 98.18870410011526,
-            &quot;drivable_area_compliance&quot;: 98.24633624238433,
-            &quot;ego_progress&quot;: 84.1752032105107,
-            &quot;time_to_collision_within_bound&quot;: 91.22344804874032,
+            &quot;no_at_fault_collisions&quot;: 98.15165486579944,
+            &quot;drivable_area_compliance&quot;: 98.23810307920303,
+            &quot;ego_progress&quot;: 84.21538983229934,
+            &quot;time_to_collision_within_bound&quot;: 91.14111641692737,
             &quot;comfort&quot;: 99.97530051045612,
-            &quot;driving_direction_compliance&quot;: 97.73588012514408,
-            &quot;score&quot;: 88.43613061569151
+            &quot;driving_direction_compliance&quot;: 97.76881277786926,
+            &quot;score&quot;: 88.4086810149257
           }
         },
         &quot;navtest_v2&quot;: {
           &quot;status&quot;: &quot;passed&quot;,
           &quot;queue_state&quot;: &quot;complete&quot;,
-          &quot;result_file&quot;: &quot;/mnt/project/DriveVLA-M0/artifacts/qwen_drive_64_wta_20261128/formal_Alpamayo2Edge_E_nativeAll64_safetyControl_gateAux1_retainedState_fullPool_S2k_20261202/evaluations/step_021912/navtest_v2/VALIDATION.json&quot;,
+          &quot;result_file&quot;: &quot;/mnt/project/DriveVLA-M0/artifacts/qwen_drive_64_wta_20261128/formal_Alpamayo2Edge_E_nativeAll64_waypointVisual_zero_fromS21912_fullPool_S1k_20261202/evaluations/step_022912/navtest_v2/VALIDATION.json&quot;,
           &quot;scenes_valid&quot;: 12146,
           &quot;scenes_expected&quot;: 12146,
           &quot;full_dataset&quot;: true,
           &quot;protocol&quot;: &quot;official NAVSIM V2 one-stage EPDMS; reactive policy; human filter; official adjacent EC helpers; no two-stage PCL&quot;,
           &quot;metrics100&quot;: {
-            &quot;no_at_fault_collisions&quot;: 98.30396838465339,
-            &quot;drivable_area_compliance&quot;: 98.24633624238433,
-            &quot;driving_direction_compliance&quot;: 99.53482628025687,
+            &quot;no_at_fault_collisions&quot;: 98.27103573192821,
+            &quot;drivable_area_compliance&quot;: 98.23810307920303,
+            &quot;driving_direction_compliance&quot;: 99.53894286184752,
             &quot;traffic_light_compliance&quot;: 99.69537296229211,
-            &quot;ego_progress&quot;: 88.52414064902798,
-            &quot;time_to_collision_within_bound&quot;: 98.16400461057138,
-            &quot;lane_keeping&quot;: 93.33937098633295,
+            &quot;ego_progress&quot;: 88.56571582420439,
+            &quot;time_to_collision_within_bound&quot;: 98.15577144739008,
+            &quot;lane_keeping&quot;: 93.45463527087107,
             &quot;history_comfort&quot;: 98.27103573192821,
-            &quot;two_frame_extended_comfort&quot;: 80.50796812749003,
-            &quot;score&quot;: 89.23330607485828
+            &quot;two_frame_extended_comfort&quot;: 80.89641434262948,
+            &quot;score&quot;: 89.2668101929726
           }
         },
         &quot;navhard&quot;: {
@@ -381,8 +388,8 @@
       },
       &quot;scorer_candidate_supervision&quot;: &quot;all64_native_V2&quot;,
       &quot;checkpoint_new_scorer_updates&quot;: 1000,
-      &quot;planned_new_scorer_updates&quot;: 2000,
-      &quot;checkpoint_stage&quot;: &quot;intermediate_full_pool_short_window&quot;,
+      &quot;planned_new_scorer_updates&quot;: 1000,
+      &quot;checkpoint_stage&quot;: &quot;completed_full_pool_short_window&quot;,
       &quot;checkpoint_new_main_scene_visits&quot;: 32000,
       &quot;completed_new_main_epoch&quot;: false,
       &quot;training_phase_state&quot;: &quot;complete&quot;
@@ -3667,6 +3674,72 @@
         &quot;history_comfort&quot;: 0.008233163181301961,
         &quot;two_frame_extended_comfort&quot;: -0.308764940239044,
         &quot;score&quot;: 0.04203098456724774
+      }
+    },
+    {
+      &quot;family&quot;: &quot;alpamayo&quot;,
+      &quot;baseline&quot;: &quot;waypoint_visual_zero&quot;,
+      &quot;alternative&quot;: &quot;waypoint_visual_actual&quot;,
+      &quot;new_updates&quot;: 500,
+      &quot;state&quot;: &quot;matched_complete_Navtest&quot;,
+      &quot;scenes&quot;: 12146,
+      &quot;recording_logs&quot;: 44,
+      &quot;recording_segments&quot;: 136,
+      &quot;bootstrap_cluster_unit&quot;: &quot;physical_recording&quot;,
+      &quot;EPDMS_delta100&quot;: 0.009531426593824222,
+      &quot;paired_log_CI95&quot;: [
+        -0.02155603779870107,
+        0.04365102396782756
+      ],
+      &quot;positive_interval&quot;: false,
+      &quot;bootstrap_draws&quot;: 3000,
+      &quot;independent_training_seed_replication&quot;: false,
+      &quot;baseline_result&quot;: &quot;/mnt/project/DriveVLA-M0/artifacts/qwen_drive_64_wta_20261128/formal_Alpamayo2Edge_E_nativeAll64_waypointVisual_zero_fromS21912_fullPool_S1k_20261202/evaluations/step_022412/navtest_v2/VALIDATION.json&quot;,
+      &quot;alternative_result&quot;: &quot;/mnt/project/DriveVLA-M0/artifacts/qwen_drive_64_wta_20261128/formal_Alpamayo2Edge_E_nativeAll64_waypointVisual_actual_fromS21912_fullPool_S1k_20261202/evaluations/step_022412/navtest_v2/VALIDATION.json&quot;,
+      &quot;component_deltas100&quot;: {
+        &quot;no_at_fault_collisions&quot;: -0.01646632636258971,
+        &quot;drivable_area_compliance&quot;: 0.00823316318128775,
+        &quot;driving_direction_compliance&quot;: 0.0,
+        &quot;traffic_light_compliance&quot;: 0.0,
+        &quot;ego_progress&quot;: 0.015410534890335725,
+        &quot;time_to_collision_within_bound&quot;: -0.01646632636258971,
+        &quot;lane_keeping&quot;: -0.00823316318128775,
+        &quot;history_comfort&quot;: 0.0,
+        &quot;two_frame_extended_comfort&quot;: 0.2091633466135363,
+        &quot;score&quot;: 0.009531426593824222
+      }
+    },
+    {
+      &quot;family&quot;: &quot;alpamayo&quot;,
+      &quot;baseline&quot;: &quot;waypoint_visual_zero&quot;,
+      &quot;alternative&quot;: &quot;waypoint_visual_actual&quot;,
+      &quot;new_updates&quot;: 1000,
+      &quot;state&quot;: &quot;matched_complete_Navtest&quot;,
+      &quot;scenes&quot;: 12146,
+      &quot;recording_logs&quot;: 44,
+      &quot;recording_segments&quot;: 136,
+      &quot;bootstrap_cluster_unit&quot;: &quot;physical_recording&quot;,
+      &quot;EPDMS_delta100&quot;: -0.02038441138415692,
+      &quot;paired_log_CI95&quot;: [
+        -0.06346554808959762,
+        0.020087254902712078
+      ],
+      &quot;positive_interval&quot;: false,
+      &quot;bootstrap_draws&quot;: 3000,
+      &quot;independent_training_seed_replication&quot;: false,
+      &quot;baseline_result&quot;: &quot;/mnt/project/DriveVLA-M0/artifacts/qwen_drive_64_wta_20261128/formal_Alpamayo2Edge_E_nativeAll64_waypointVisual_zero_fromS21912_fullPool_S1k_20261202/evaluations/step_022912/navtest_v2/VALIDATION.json&quot;,
+      &quot;alternative_result&quot;: &quot;/mnt/project/DriveVLA-M0/artifacts/qwen_drive_64_wta_20261128/formal_Alpamayo2Edge_E_nativeAll64_waypointVisual_actual_fromS21912_fullPool_S1k_20261202/evaluations/step_022912/navtest_v2/VALIDATION.json&quot;,
+      &quot;component_deltas100&quot;: {
+        &quot;no_at_fault_collisions&quot;: -0.028816071134542653,
+        &quot;drivable_area_compliance&quot;: 0.008233163181301961,
+        &quot;driving_direction_compliance&quot;: -0.00823316318128775,
+        &quot;traffic_light_compliance&quot;: 0.0,
+        &quot;ego_progress&quot;: 0.02214981198791577,
+        &quot;time_to_collision_within_bound&quot;: -0.024699489543877462,
+        &quot;lane_keeping&quot;: 0.0,
+        &quot;history_comfort&quot;: 0.0,
+        &quot;two_frame_extended_comfort&quot;: -0.029880478087648044,
+        &quot;score&quot;: -0.02038441138415692
       }
     }
   ],
@@ -9549,6 +9622,212 @@
           }
         }
       ]
+    },
+    {
+      &quot;family&quot;: &quot;alpamayo&quot;,
+      &quot;condition&quot;: &quot;waypoint_visual_zero&quot;,
+      &quot;state&quot;: &quot;complete&quot;,
+      &quot;phase_step&quot;: 1000,
+      &quot;cumulative_phase_step&quot;: 1000,
+      &quot;budget&quot;: 1000,
+      &quot;training_population&quot;: 103288,
+      &quot;output_round&quot;: &quot;/mnt/project/DriveVLA-M0/artifacts/qwen_drive_64_wta_20261128/formal_Alpamayo2Edge_E_nativeAll64_waypointVisual_zero_fromS21912_fullPool_S1k_20261202&quot;,
+      &quot;main_scene_visits_at_planned_endpoint&quot;: 32000,
+      &quot;uniform_main_scene_visits_at_planned_endpoint&quot;: 32000,
+      &quot;complete_new_epoch_at_planned_endpoint&quot;: false,
+      &quot;checkpoints&quot;: [
+        {
+          &quot;new_updates&quot;: 500,
+          &quot;benchmarks&quot;: {
+            &quot;navtest_v1&quot;: {
+              &quot;status&quot;: &quot;passed&quot;,
+              &quot;queue_state&quot;: &quot;complete&quot;,
+              &quot;result_file&quot;: &quot;/mnt/project/DriveVLA-M0/artifacts/qwen_drive_64_wta_20261128/formal_Alpamayo2Edge_E_nativeAll64_waypointVisual_zero_fromS21912_fullPool_S1k_20261202/evaluations/step_022412/navtest_v1/VALIDATION.json&quot;,
+              &quot;scenes_valid&quot;: 12146,
+              &quot;scenes_expected&quot;: 12146,
+              &quot;full_dataset&quot;: true,
+              &quot;protocol&quot;: &quot;canonical full-reference NAVSIM V1; executed eight0.5s poses; forty0.1s tracking; all requested scenes retained&quot;,
+              &quot;metrics100&quot;: {
+                &quot;no_at_fault_collisions&quot;: 98.0528569076239,
+                &quot;drivable_area_compliance&quot;: 98.20517042647785,
+                &quot;ego_progress&quot;: 84.2444304794613,
+                &quot;time_to_collision_within_bound&quot;: 90.91882101103243,
+                &quot;comfort&quot;: 99.97530051045612,
+                &quot;driving_direction_compliance&quot;: 97.74822986991603,
+                &quot;score&quot;: 88.29380998142258
+              }
+            },
+            &quot;navtest_v2&quot;: {
+              &quot;status&quot;: &quot;passed&quot;,
+              &quot;queue_state&quot;: &quot;complete&quot;,
+              &quot;result_file&quot;: &quot;/mnt/project/DriveVLA-M0/artifacts/qwen_drive_64_wta_20261128/formal_Alpamayo2Edge_E_nativeAll64_waypointVisual_zero_fromS21912_fullPool_S1k_20261202/evaluations/step_022412/navtest_v2/VALIDATION.json&quot;,
+              &quot;scenes_valid&quot;: 12146,
+              &quot;scenes_expected&quot;: 12146,
+              &quot;full_dataset&quot;: true,
+              &quot;protocol&quot;: &quot;official NAVSIM V2 one-stage EPDMS; reactive policy; human filter; official adjacent EC helpers; no two-stage PCL&quot;,
+              &quot;metrics100&quot;: {
+                &quot;no_at_fault_collisions&quot;: 98.18047093693397,
+                &quot;drivable_area_compliance&quot;: 98.20517042647785,
+                &quot;driving_direction_compliance&quot;: 99.52659311707558,
+                &quot;traffic_light_compliance&quot;: 99.68713979911081,
+                &quot;ego_progress&quot;: 88.71517054819454,
+                &quot;time_to_collision_within_bound&quot;: 98.07343981557715,
+                &quot;lane_keeping&quot;: 93.56989955540918,
+                &quot;history_comfort&quot;: 98.27103573192821,
+                &quot;two_frame_extended_comfort&quot;: 80.84661354581674,
+                &quot;score&quot;: 89.18964196999384
+              }
+            }
+          }
+        },
+        {
+          &quot;new_updates&quot;: 1000,
+          &quot;benchmarks&quot;: {
+            &quot;navtest_v1&quot;: {
+              &quot;status&quot;: &quot;passed&quot;,
+              &quot;queue_state&quot;: &quot;complete&quot;,
+              &quot;result_file&quot;: &quot;/mnt/project/DriveVLA-M0/artifacts/qwen_drive_64_wta_20261128/formal_Alpamayo2Edge_E_nativeAll64_waypointVisual_zero_fromS21912_fullPool_S1k_20261202/evaluations/step_022912/navtest_v1/VALIDATION.json&quot;,
+              &quot;scenes_valid&quot;: 12146,
+              &quot;scenes_expected&quot;: 12146,
+              &quot;full_dataset&quot;: true,
+              &quot;protocol&quot;: &quot;canonical full-reference NAVSIM V1; executed eight0.5s poses; forty0.1s tracking; all requested scenes retained&quot;,
+              &quot;metrics100&quot;: {
+                &quot;no_at_fault_collisions&quot;: 98.15165486579944,
+                &quot;drivable_area_compliance&quot;: 98.23810307920303,
+                &quot;ego_progress&quot;: 84.21538983229934,
+                &quot;time_to_collision_within_bound&quot;: 91.14111641692737,
+                &quot;comfort&quot;: 99.97530051045612,
+                &quot;driving_direction_compliance&quot;: 97.76881277786926,
+                &quot;score&quot;: 88.4086810149257
+              }
+            },
+            &quot;navtest_v2&quot;: {
+              &quot;status&quot;: &quot;passed&quot;,
+              &quot;queue_state&quot;: &quot;complete&quot;,
+              &quot;result_file&quot;: &quot;/mnt/project/DriveVLA-M0/artifacts/qwen_drive_64_wta_20261128/formal_Alpamayo2Edge_E_nativeAll64_waypointVisual_zero_fromS21912_fullPool_S1k_20261202/evaluations/step_022912/navtest_v2/VALIDATION.json&quot;,
+              &quot;scenes_valid&quot;: 12146,
+              &quot;scenes_expected&quot;: 12146,
+              &quot;full_dataset&quot;: true,
+              &quot;protocol&quot;: &quot;official NAVSIM V2 one-stage EPDMS; reactive policy; human filter; official adjacent EC helpers; no two-stage PCL&quot;,
+              &quot;metrics100&quot;: {
+                &quot;no_at_fault_collisions&quot;: 98.27103573192821,
+                &quot;drivable_area_compliance&quot;: 98.23810307920303,
+                &quot;driving_direction_compliance&quot;: 99.53894286184752,
+                &quot;traffic_light_compliance&quot;: 99.69537296229211,
+                &quot;ego_progress&quot;: 88.56571582420439,
+                &quot;time_to_collision_within_bound&quot;: 98.15577144739008,
+                &quot;lane_keeping&quot;: 93.45463527087107,
+                &quot;history_comfort&quot;: 98.27103573192821,
+                &quot;two_frame_extended_comfort&quot;: 80.89641434262948,
+                &quot;score&quot;: 89.2668101929726
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      &quot;family&quot;: &quot;alpamayo&quot;,
+      &quot;condition&quot;: &quot;waypoint_visual_actual&quot;,
+      &quot;state&quot;: &quot;complete&quot;,
+      &quot;phase_step&quot;: 1000,
+      &quot;cumulative_phase_step&quot;: 1000,
+      &quot;budget&quot;: 1000,
+      &quot;training_population&quot;: 103288,
+      &quot;output_round&quot;: &quot;/mnt/project/DriveVLA-M0/artifacts/qwen_drive_64_wta_20261128/formal_Alpamayo2Edge_E_nativeAll64_waypointVisual_actual_fromS21912_fullPool_S1k_20261202&quot;,
+      &quot;main_scene_visits_at_planned_endpoint&quot;: 32000,
+      &quot;uniform_main_scene_visits_at_planned_endpoint&quot;: 32000,
+      &quot;complete_new_epoch_at_planned_endpoint&quot;: false,
+      &quot;checkpoints&quot;: [
+        {
+          &quot;new_updates&quot;: 500,
+          &quot;benchmarks&quot;: {
+            &quot;navtest_v1&quot;: {
+              &quot;status&quot;: &quot;passed&quot;,
+              &quot;queue_state&quot;: &quot;complete&quot;,
+              &quot;result_file&quot;: &quot;/mnt/project/DriveVLA-M0/artifacts/qwen_drive_64_wta_20261128/formal_Alpamayo2Edge_E_nativeAll64_waypointVisual_actual_fromS21912_fullPool_S1k_20261202/evaluations/step_022412/navtest_v1/VALIDATION.json&quot;,
+              &quot;scenes_valid&quot;: 12146,
+              &quot;scenes_expected&quot;: 12146,
+              &quot;full_dataset&quot;: true,
+              &quot;protocol&quot;: &quot;canonical full-reference NAVSIM V1; executed eight0.5s poses; forty0.1s tracking; all requested scenes retained&quot;,
+              &quot;metrics100&quot;: {
+                &quot;no_at_fault_collisions&quot;: 98.0693232339865,
+                &quot;drivable_area_compliance&quot;: 98.21340358965914,
+                &quot;ego_progress&quot;: 84.29238034843564,
+                &quot;time_to_collision_within_bound&quot;: 90.89412152148856,
+                &quot;comfort&quot;: 99.97530051045612,
+                &quot;driving_direction_compliance&quot;: 97.74411328832538,
+                &quot;score&quot;: 88.31104470576811
+              }
+            },
+            &quot;navtest_v2&quot;: {
+              &quot;status&quot;: &quot;passed&quot;,
+              &quot;queue_state&quot;: &quot;complete&quot;,
+              &quot;result_file&quot;: &quot;/mnt/project/DriveVLA-M0/artifacts/qwen_drive_64_wta_20261128/formal_Alpamayo2Edge_E_nativeAll64_waypointVisual_actual_fromS21912_fullPool_S1k_20261202/evaluations/step_022412/navtest_v2/VALIDATION.json&quot;,
+              &quot;scenes_valid&quot;: 12146,
+              &quot;scenes_expected&quot;: 12146,
+              &quot;full_dataset&quot;: true,
+              &quot;protocol&quot;: &quot;official NAVSIM V2 one-stage EPDMS; reactive policy; human filter; official adjacent EC helpers; no two-stage PCL&quot;,
+              &quot;metrics100&quot;: {
+                &quot;no_at_fault_collisions&quot;: 98.16400461057138,
+                &quot;drivable_area_compliance&quot;: 98.21340358965914,
+                &quot;driving_direction_compliance&quot;: 99.52659311707558,
+                &quot;traffic_light_compliance&quot;: 99.68713979911081,
+                &quot;ego_progress&quot;: 88.73058108308487,
+                &quot;time_to_collision_within_bound&quot;: 98.05697348921456,
+                &quot;lane_keeping&quot;: 93.56166639222789,
+                &quot;history_comfort&quot;: 98.27103573192821,
+                &quot;two_frame_extended_comfort&quot;: 81.05577689243027,
+                &quot;score&quot;: 89.19917339658767
+              }
+            }
+          }
+        },
+        {
+          &quot;new_updates&quot;: 1000,
+          &quot;benchmarks&quot;: {
+            &quot;navtest_v1&quot;: {
+              &quot;status&quot;: &quot;passed&quot;,
+              &quot;queue_state&quot;: &quot;complete&quot;,
+              &quot;result_file&quot;: &quot;/mnt/project/DriveVLA-M0/artifacts/qwen_drive_64_wta_20261128/formal_Alpamayo2Edge_E_nativeAll64_waypointVisual_actual_fromS21912_fullPool_S1k_20261202/evaluations/step_022912/navtest_v1/VALIDATION.json&quot;,
+              &quot;scenes_valid&quot;: 12146,
+              &quot;scenes_expected&quot;: 12146,
+              &quot;full_dataset&quot;: true,
+              &quot;protocol&quot;: &quot;canonical full-reference NAVSIM V1; executed eight0.5s poses; forty0.1s tracking; all requested scenes retained&quot;,
+              &quot;metrics100&quot;: {
+                &quot;no_at_fault_collisions&quot;: 98.14753828420879,
+                &quot;drivable_area_compliance&quot;: 98.24633624238433,
+                &quot;ego_progress&quot;: 84.24890647189164,
+                &quot;time_to_collision_within_bound&quot;: 91.09171743783962,
+                &quot;comfort&quot;: 99.97530051045612,
+                &quot;driving_direction_compliance&quot;: 97.74822986991603,
+                &quot;score&quot;: 88.40522419896297
+              }
+            },
+            &quot;navtest_v2&quot;: {
+              &quot;status&quot;: &quot;passed&quot;,
+              &quot;queue_state&quot;: &quot;complete&quot;,
+              &quot;result_file&quot;: &quot;/mnt/project/DriveVLA-M0/artifacts/qwen_drive_64_wta_20261128/formal_Alpamayo2Edge_E_nativeAll64_waypointVisual_actual_fromS21912_fullPool_S1k_20261202/evaluations/step_022912/navtest_v2/VALIDATION.json&quot;,
+              &quot;scenes_valid&quot;: 12146,
+              &quot;scenes_expected&quot;: 12146,
+              &quot;full_dataset&quot;: true,
+              &quot;protocol&quot;: &quot;official NAVSIM V2 one-stage EPDMS; reactive policy; human filter; official adjacent EC helpers; no two-stage PCL&quot;,
+              &quot;metrics100&quot;: {
+                &quot;no_at_fault_collisions&quot;: 98.24221966079367,
+                &quot;drivable_area_compliance&quot;: 98.24633624238433,
+                &quot;driving_direction_compliance&quot;: 99.53070969866623,
+                &quot;traffic_light_compliance&quot;: 99.69537296229211,
+                &quot;ego_progress&quot;: 88.5878656361923,
+                &quot;time_to_collision_within_bound&quot;: 98.1310719578462,
+                &quot;lane_keeping&quot;: 93.45463527087107,
+                &quot;history_comfort&quot;: 98.27103573192821,
+                &quot;two_frame_extended_comfort&quot;: 80.86653386454184,
+                &quot;score&quot;: 89.24642578158844
+              }
+            }
+          }
+        }
+      ]
     }
   ],
   &quot;native64_training_interruptions&quot;: {
@@ -10899,6 +11178,368 @@
     &quot;all64_native_supervision&quot;: true,
     &quot;observed_unix&quot;: 1796209610.2937965
   },
+  &quot;Alpamayo_waypoint_visual_final_decision&quot;: {
+    &quot;state&quot;: &quot;complete_no_extension&quot;,
+    &quot;observed_unix&quot;: 1796214146.5371425,
+    &quot;training_pool&quot;: 103288,
+    &quot;source_checkpoint_step&quot;: 21912,
+    &quot;source_EPDMS100&quot;: 89.23330607485828,
+    &quot;new_updates_per_arm&quot;: 1000,
+    &quot;main_scene_visits_per_arm&quot;: 32000,
+    &quot;complete_new_epoch_claimed&quot;: false,
+    &quot;points&quot;: [
+      {
+        &quot;mode&quot;: &quot;waypoint_visual_zero&quot;,
+        &quot;new_updates&quot;: 500,
+        &quot;EPDMS100&quot;: 89.18964196999384,
+        &quot;directory&quot;: &quot;/mnt/project/DriveVLA-M0/artifacts/qwen_drive_64_wta_20261128/formal_Alpamayo2Edge_E_nativeAll64_waypointVisual_zero_fromS21912_fullPool_S1k_20261202/evaluations/step_022412/navtest_v2&quot;,
+        &quot;metrics100&quot;: {
+          &quot;no_at_fault_collisions&quot;: 98.18047093693397,
+          &quot;drivable_area_compliance&quot;: 98.20517042647785,
+          &quot;driving_direction_compliance&quot;: 99.52659311707558,
+          &quot;traffic_light_compliance&quot;: 99.68713979911081,
+          &quot;ego_progress&quot;: 88.71517054819454,
+          &quot;time_to_collision_within_bound&quot;: 98.07343981557715,
+          &quot;lane_keeping&quot;: 93.56989955540918,
+          &quot;history_comfort&quot;: 98.27103573192821,
+          &quot;two_frame_extended_comfort&quot;: 80.84661354581674,
+          &quot;score&quot;: 89.18964196999384
+        }
+      },
+      {
+        &quot;mode&quot;: &quot;waypoint_visual_zero&quot;,
+        &quot;new_updates&quot;: 1000,
+        &quot;EPDMS100&quot;: 89.2668101929726,
+        &quot;directory&quot;: &quot;/mnt/project/DriveVLA-M0/artifacts/qwen_drive_64_wta_20261128/formal_Alpamayo2Edge_E_nativeAll64_waypointVisual_zero_fromS21912_fullPool_S1k_20261202/evaluations/step_022912/navtest_v2&quot;,
+        &quot;metrics100&quot;: {
+          &quot;no_at_fault_collisions&quot;: 98.27103573192821,
+          &quot;drivable_area_compliance&quot;: 98.23810307920303,
+          &quot;driving_direction_compliance&quot;: 99.53894286184752,
+          &quot;traffic_light_compliance&quot;: 99.69537296229211,
+          &quot;ego_progress&quot;: 88.56571582420439,
+          &quot;time_to_collision_within_bound&quot;: 98.15577144739008,
+          &quot;lane_keeping&quot;: 93.45463527087107,
+          &quot;history_comfort&quot;: 98.27103573192821,
+          &quot;two_frame_extended_comfort&quot;: 80.89641434262948,
+          &quot;score&quot;: 89.2668101929726
+        }
+      },
+      {
+        &quot;mode&quot;: &quot;waypoint_visual_actual&quot;,
+        &quot;new_updates&quot;: 500,
+        &quot;EPDMS100&quot;: 89.19917339658767,
+        &quot;directory&quot;: &quot;/mnt/project/DriveVLA-M0/artifacts/qwen_drive_64_wta_20261128/formal_Alpamayo2Edge_E_nativeAll64_waypointVisual_actual_fromS21912_fullPool_S1k_20261202/evaluations/step_022412/navtest_v2&quot;,
+        &quot;metrics100&quot;: {
+          &quot;no_at_fault_collisions&quot;: 98.16400461057138,
+          &quot;drivable_area_compliance&quot;: 98.21340358965914,
+          &quot;driving_direction_compliance&quot;: 99.52659311707558,
+          &quot;traffic_light_compliance&quot;: 99.68713979911081,
+          &quot;ego_progress&quot;: 88.73058108308487,
+          &quot;time_to_collision_within_bound&quot;: 98.05697348921456,
+          &quot;lane_keeping&quot;: 93.56166639222789,
+          &quot;history_comfort&quot;: 98.27103573192821,
+          &quot;two_frame_extended_comfort&quot;: 81.05577689243027,
+          &quot;score&quot;: 89.19917339658767
+        }
+      },
+      {
+        &quot;mode&quot;: &quot;waypoint_visual_actual&quot;,
+        &quot;new_updates&quot;: 1000,
+        &quot;EPDMS100&quot;: 89.24642578158844,
+        &quot;directory&quot;: &quot;/mnt/project/DriveVLA-M0/artifacts/qwen_drive_64_wta_20261128/formal_Alpamayo2Edge_E_nativeAll64_waypointVisual_actual_fromS21912_fullPool_S1k_20261202/evaluations/step_022912/navtest_v2&quot;,
+        &quot;metrics100&quot;: {
+          &quot;no_at_fault_collisions&quot;: 98.24221966079367,
+          &quot;drivable_area_compliance&quot;: 98.24633624238433,
+          &quot;driving_direction_compliance&quot;: 99.53070969866623,
+          &quot;traffic_light_compliance&quot;: 99.69537296229211,
+          &quot;ego_progress&quot;: 88.5878656361923,
+          &quot;time_to_collision_within_bound&quot;: 98.1310719578462,
+          &quot;lane_keeping&quot;: 93.45463527087107,
+          &quot;history_comfort&quot;: 98.27103573192821,
+          &quot;two_frame_extended_comfort&quot;: 80.86653386454184,
+          &quot;score&quot;: 89.24642578158844
+        }
+      }
+    ],
+    &quot;matched_comparisons&quot;: [
+      {
+        &quot;baseline&quot;: &quot;waypoint_visual_zero&quot;,
+        &quot;alternative&quot;: &quot;waypoint_visual_actual&quot;,
+        &quot;new_updates&quot;: 500,
+        &quot;EPDMS_delta100&quot;: 0.009531426593814122,
+        &quot;paired_log_CI95&quot;: [
+          -0.02155603779870107,
+          0.04365102396782756
+        ],
+        &quot;bootstrap_cluster_unit&quot;: &quot;physical_recording&quot;,
+        &quot;physical_recordings&quot;: 44,
+        &quot;recording_fragments&quot;: 136,
+        &quot;bootstrap_draws&quot;: 3000,
+        &quot;independent_training_seed_replication&quot;: false,
+        &quot;component_deltas100&quot;: {
+          &quot;no_at_fault_collisions&quot;: -0.01646632636258971,
+          &quot;drivable_area_compliance&quot;: 0.00823316318128775,
+          &quot;driving_direction_compliance&quot;: 0.0,
+          &quot;traffic_light_compliance&quot;: 0.0,
+          &quot;ego_progress&quot;: 0.015410534890335725,
+          &quot;time_to_collision_within_bound&quot;: -0.01646632636258971,
+          &quot;lane_keeping&quot;: -0.00823316318128775,
+          &quot;history_comfort&quot;: 0.0,
+          &quot;two_frame_extended_comfort&quot;: 0.2091633466135363,
+          &quot;score&quot;: 0.009531426593824222
+        }
+      },
+      {
+        &quot;baseline&quot;: &quot;waypoint_visual_zero&quot;,
+        &quot;alternative&quot;: &quot;waypoint_visual_actual&quot;,
+        &quot;new_updates&quot;: 1000,
+        &quot;EPDMS_delta100&quot;: -0.02038441138415801,
+        &quot;paired_log_CI95&quot;: [
+          -0.06346554808959762,
+          0.020087254902712078
+        ],
+        &quot;bootstrap_cluster_unit&quot;: &quot;physical_recording&quot;,
+        &quot;physical_recordings&quot;: 44,
+        &quot;recording_fragments&quot;: 136,
+        &quot;bootstrap_draws&quot;: 3000,
+        &quot;independent_training_seed_replication&quot;: false,
+        &quot;component_deltas100&quot;: {
+          &quot;no_at_fault_collisions&quot;: -0.028816071134542653,
+          &quot;drivable_area_compliance&quot;: 0.008233163181301961,
+          &quot;driving_direction_compliance&quot;: -0.00823316318128775,
+          &quot;traffic_light_compliance&quot;: 0.0,
+          &quot;ego_progress&quot;: 0.02214981198791577,
+          &quot;time_to_collision_within_bound&quot;: -0.024699489543877462,
+          &quot;lane_keeping&quot;: 0.0,
+          &quot;history_comfort&quot;: 0.0,
+          &quot;two_frame_extended_comfort&quot;: -0.029880478087648044,
+          &quot;score&quot;: -0.02038441138415692
+        }
+      }
+    ],
+    &quot;best_measured_control&quot;: {
+      &quot;mode&quot;: &quot;waypoint_visual_zero&quot;,
+      &quot;new_updates&quot;: 1000,
+      &quot;EPDMS100&quot;: 89.2668101929726,
+      &quot;directory&quot;: &quot;/mnt/project/DriveVLA-M0/artifacts/qwen_drive_64_wta_20261128/formal_Alpamayo2Edge_E_nativeAll64_waypointVisual_zero_fromS21912_fullPool_S1k_20261202/evaluations/step_022912/navtest_v2&quot;,
+      &quot;metrics100&quot;: {
+        &quot;no_at_fault_collisions&quot;: 98.27103573192821,
+        &quot;drivable_area_compliance&quot;: 98.23810307920303,
+        &quot;driving_direction_compliance&quot;: 99.53894286184752,
+        &quot;traffic_light_compliance&quot;: 99.69537296229211,
+        &quot;ego_progress&quot;: 88.56571582420439,
+        &quot;time_to_collision_within_bound&quot;: 98.15577144739008,
+        &quot;lane_keeping&quot;: 93.45463527087107,
+        &quot;history_comfort&quot;: 98.27103573192821,
+        &quot;two_frame_extended_comfort&quot;: 80.89641434262948,
+        &quot;score&quot;: 89.2668101929726
+      }
+    },
+    &quot;confirmed_new_visual_information_gain&quot;: false,
+    &quot;automatic_budget_extension&quot;: false,
+    &quot;interpretation&quot;: &quot;Actual-image point branch does not beat the matched zero-information branch; final delta -0.02038441138415801 with paired physical-recording CI crossing zero. Highest measured raw checkpoint89.266810 is the zero-information control, not evidence of visual improvement. Single seed and selected checkpoints; Alpamayo EPDMS90 remains unmet.&quot;,
+    &quot;new_GPU_forwards&quot;: 0,
+    &quot;new_native_simulations&quot;: 0,
+    &quot;Navtest_labels_used_for_training&quot;: false
+  },
+  &quot;Alpamayo_full64_scorer_choice_diagnostic&quot;: {
+    &quot;state&quot;: &quot;complete&quot;,
+    &quot;cases&quot;: [
+      {
+        &quot;case&quot;: &quot;source21912&quot;,
+        &quot;state&quot;: &quot;complete&quot;,
+        &quot;scenes&quot;: 12146,
+        &quot;official_EPDMS100&quot;: 89.23330607485828,
+        &quot;selected_single_frame100&quot;: 90.57383204230794,
+        &quot;single_frame_selection_regret100&quot;: 7.9104509725418355,
+        &quot;oracle_regret_given_own_previous_choice100&quot;: 7.358425408035313,
+        &quot;selected_EC100&quot;: 80.50796812749003,
+        &quot;selected_zero_gate_scenes&quot;: 462,
+        &quot;avoidable_selected_zero_gate_scenes&quot;: 427,
+        &quot;selected_fractional_gate_scenes&quot;: 85,
+        &quot;native_single_oracle_in_model_topK100&quot;: {
+          &quot;1&quot;: 90.57383204230794,
+          &quot;2&quot;: 93.2275325215699,
+          &quot;4&quot;: 95.38982100373788,
+          &quot;8&quot;: 96.86503222940016,
+          &quot;16&quot;: 97.86065378824883,
+          &quot;64&quot;: 98.48428301484978
+        },
+        &quot;native_conditional_oracle_in_model_topK_given_own_previous100&quot;: {
+          &quot;1&quot;: 89.23330608130334,
+          &quot;2&quot;: 92.03213047064266,
+          &quot;4&quot;: 94.09026958937167,
+          &quot;8&quot;: 95.31231527007897,
+          &quot;16&quot;: 96.08582308769378,
+          &quot;64&quot;: 96.59173148933866
+        },
+        &quot;own_previous_choices_differ_between_models&quot;: true,
+        &quot;topK_oracles_are_not_deployable&quot;: true,
+        &quot;benchmark_result&quot;: false,
+        &quot;target_eligible&quot;: false,
+        &quot;Navtest_labels_used_for_training&quot;: false,
+        &quot;new_GPU_forwards&quot;: 0,
+        &quot;new_native_simulations&quot;: 0,
+        &quot;observed_unix&quot;: 1796212121.6557372
+      },
+      {
+        &quot;case&quot;: &quot;waypoint_visual_zero_500&quot;,
+        &quot;state&quot;: &quot;complete&quot;,
+        &quot;scenes&quot;: 12146,
+        &quot;official_EPDMS100&quot;: 89.18964196999384,
+        &quot;selected_single_frame100&quot;: 90.50609805321706,
+        &quot;single_frame_selection_regret100&quot;: 7.978184961632725,
+        &quot;oracle_regret_given_own_previous_choice100&quot;: 7.421287254770234,
+        &quot;selected_EC100&quot;: 80.84661354581674,
+        &quot;selected_zero_gate_scenes&quot;: 482,
+        &quot;avoidable_selected_zero_gate_scenes&quot;: 447,
+        &quot;selected_fractional_gate_scenes&quot;: 88,
+        &quot;native_single_oracle_in_model_topK100&quot;: {
+          &quot;1&quot;: 90.50609805321706,
+          &quot;2&quot;: 93.20901584057464,
+          &quot;4&quot;: 95.4260130613311,
+          &quot;8&quot;: 96.87912709668718,
+          &quot;16&quot;: 97.8806251611836,
+          &quot;64&quot;: 98.48428301484978
+        },
+        &quot;native_conditional_oracle_in_model_topK_given_own_previous100&quot;: {
+          &quot;1&quot;: 89.1896419792922,
+          &quot;2&quot;: 92.0271911675248,
+          &quot;4&quot;: 94.14796737062844,
+          &quot;8&quot;: 95.34432844279794,
+          &quot;16&quot;: 96.11044747350738,
+          &quot;64&quot;: 96.61092923406244
+        },
+        &quot;own_previous_choices_differ_between_models&quot;: true,
+        &quot;topK_oracles_are_not_deployable&quot;: true,
+        &quot;benchmark_result&quot;: false,
+        &quot;target_eligible&quot;: false,
+        &quot;Navtest_labels_used_for_training&quot;: false,
+        &quot;new_GPU_forwards&quot;: 0,
+        &quot;new_native_simulations&quot;: 0,
+        &quot;observed_unix&quot;: 1796212764.5185452
+      },
+      {
+        &quot;case&quot;: &quot;waypoint_visual_actual_500&quot;,
+        &quot;state&quot;: &quot;complete&quot;,
+        &quot;scenes&quot;: 12146,
+        &quot;official_EPDMS100&quot;: 89.19917339658767,
+        &quot;selected_single_frame100&quot;: 90.49689500208802,
+        &quot;single_frame_selection_regret100&quot;: 7.987388012761754,
+        &quot;oracle_regret_given_own_previous_choice100&quot;: 7.412298067518821,
+        &quot;selected_EC100&quot;: 81.05577689243027,
+        &quot;selected_zero_gate_scenes&quot;: 483,
+        &quot;avoidable_selected_zero_gate_scenes&quot;: 448,
+        &quot;selected_fractional_gate_scenes&quot;: 89,
+        &quot;native_single_oracle_in_model_topK100&quot;: {
+          &quot;1&quot;: 90.49689500208802,
+          &quot;2&quot;: 93.21024343371391,
+          &quot;4&quot;: 95.41884762266118,
+          &quot;8&quot;: 96.87641814066455,
+          &quot;16&quot;: 97.87780579376432,
+          &quot;64&quot;: 98.48428301484978
+        },
+        &quot;native_conditional_oracle_in_model_topK_given_own_previous100&quot;: {
+          &quot;1&quot;: 89.19917340565739,
+          &quot;2&quot;: 92.04118360607436,
+          &quot;4&quot;: 94.14944058849632,
+          &quot;8&quot;: 95.34819084603903,
+          &quot;16&quot;: 96.11110048445747,
+          &quot;64&quot;: 96.61147147317621
+        },
+        &quot;own_previous_choices_differ_between_models&quot;: true,
+        &quot;topK_oracles_are_not_deployable&quot;: true,
+        &quot;benchmark_result&quot;: false,
+        &quot;target_eligible&quot;: false,
+        &quot;Navtest_labels_used_for_training&quot;: false,
+        &quot;new_GPU_forwards&quot;: 0,
+        &quot;new_native_simulations&quot;: 0,
+        &quot;observed_unix&quot;: 1796212819.2557616
+      },
+      {
+        &quot;case&quot;: &quot;waypoint_visual_zero_1000&quot;,
+        &quot;state&quot;: &quot;complete&quot;,
+        &quot;scenes&quot;: 12146,
+        &quot;official_EPDMS100&quot;: 89.2668101929726,
+        &quot;selected_single_frame100&quot;: 90.57401186004024,
+        &quot;single_frame_selection_regret100&quot;: 7.910271154809544,
+        &quot;oracle_regret_given_own_previous_choice100&quot;: 7.333560553959464,
+        &quot;selected_EC100&quot;: 80.89641434262948,
+        &quot;selected_zero_gate_scenes&quot;: 467,
+        &quot;avoidable_selected_zero_gate_scenes&quot;: 432,
+        &quot;selected_fractional_gate_scenes&quot;: 84,
+        &quot;native_single_oracle_in_model_topK100&quot;: {
+          &quot;1&quot;: 90.57401186004024,
+          &quot;2&quot;: 93.26531187205323,
+          &quot;4&quot;: 95.38251955670049,
+          &quot;8&quot;: 96.85192505269139,
+          &quot;16&quot;: 97.85061000958122,
+          &quot;64&quot;: 98.48428301484978
+        },
+        &quot;native_conditional_oracle_in_model_topK_given_own_previous100&quot;: {
+          &quot;1&quot;: 89.26681019999279,
+          &quot;2&quot;: 92.07913445458934,
+          &quot;4&quot;: 94.09049166540967,
+          &quot;8&quot;: 95.31089302280235,
+          &quot;16&quot;: 96.07551422323132,
+          &quot;64&quot;: 96.60037075395226
+        },
+        &quot;own_previous_choices_differ_between_models&quot;: true,
+        &quot;topK_oracles_are_not_deployable&quot;: true,
+        &quot;benchmark_result&quot;: false,
+        &quot;target_eligible&quot;: false,
+        &quot;Navtest_labels_used_for_training&quot;: false,
+        &quot;new_GPU_forwards&quot;: 0,
+        &quot;new_native_simulations&quot;: 0,
+        &quot;observed_unix&quot;: 1796213166.4744904
+      },
+      {
+        &quot;case&quot;: &quot;waypoint_visual_actual_1000&quot;,
+        &quot;state&quot;: &quot;complete&quot;,
+        &quot;scenes&quot;: 12146,
+        &quot;official_EPDMS100&quot;: 89.24642578158844,
+        &quot;selected_single_frame100&quot;: 90.55606857342126,
+        &quot;single_frame_selection_regret100&quot;: 7.928214441428522,
+        &quot;oracle_regret_given_own_previous_choice100&quot;: 7.358340640722107,
+        &quot;selected_EC100&quot;: 80.86653386454184,
+        &quot;selected_zero_gate_scenes&quot;: 470,
+        &quot;avoidable_selected_zero_gate_scenes&quot;: 435,
+        &quot;selected_fractional_gate_scenes&quot;: 84,
+        &quot;native_single_oracle_in_model_topK100&quot;: {
+          &quot;1&quot;: 90.55606857342126,
+          &quot;2&quot;: 93.24825976443275,
+          &quot;4&quot;: 95.397118956253,
+          &quot;8&quot;: 96.85951908732902,
+          &quot;16&quot;: 97.85612007572685,
+          &quot;64&quot;: 98.48428301484978
+        },
+        &quot;native_conditional_oracle_in_model_topK_given_own_previous100&quot;: {
+          &quot;1&quot;: 89.24642578912787,
+          &quot;2&quot;: 92.07340855998837,
+          &quot;4&quot;: 94.11710713994988,
+          &quot;8&quot;: 95.33127983132339,
+          &quot;16&quot;: 96.08705907077825,
+          &quot;64&quot;: 96.60476642984999
+        },
+        &quot;own_previous_choices_differ_between_models&quot;: true,
+        &quot;topK_oracles_are_not_deployable&quot;: true,
+        &quot;benchmark_result&quot;: false,
+        &quot;target_eligible&quot;: false,
+        &quot;Navtest_labels_used_for_training&quot;: false,
+        &quot;new_GPU_forwards&quot;: 0,
+        &quot;new_native_simulations&quot;: 0,
+        &quot;observed_unix&quot;: 1796213219.5050883
+      }
+    ],
+    &quot;expected_cases&quot;: 5,
+    &quot;diagnostic_only&quot;: true,
+    &quot;native_candidate_set&quot;: &quot;fixed G2k, complete native64 truth&quot;,
+    &quot;interpretation&quot;: &quot;Single-frame topK comparisons share fixed targets. Conditional diagnostics use each model own previous choice and are not fixed-policy counterfactuals or achievable model scores.&quot;,
+    &quot;new_GPU_forwards&quot;: 0,
+    &quot;new_native_simulations&quot;: 0,
+    &quot;Navtest_labels_used_for_training&quot;: false,
+    &quot;observed_unix&quot;: 1796213219.5134127
+  },
   &quot;NavSafe_planned_GPU_slots&quot;: [
     {
       &quot;host_key&quot;: &quot;worker&quot;,
@@ -10973,7 +11614,9 @@
     &quot;zt5:4&quot;: 2,
     &quot;zt5:7&quot;: 2,
     &quot;zt5:5&quot;: 2,
-    &quot;zt5:0&quot;: 2
+    &quot;zt5:0&quot;: 2,
+    &quot;worker:5&quot;: 2,
+    &quot;zt5:3&quot;: 2
   },
   &quot;NavSafe_exclusive_GPU_drain_slots&quot;: [
     [
@@ -11333,7 +11976,7 @@
       }
     ],
     &quot;readiness&quot;: [],
-    &quot;observed_unix&quot;: 1796210629.6007159
+    &quot;observed_unix&quot;: 1796214235.0911925
   },
   &quot;native_unscorable_adjacent_pair_scope&quot;: {
     &quot;state&quot;: &quot;complete&quot;,
@@ -18392,31 +19035,31 @@
     },
     {
       &quot;family&quot;: &quot;alpamayo&quot;,
-      &quot;variant&quot;: &quot;formal_Alpamayo2Edge_E_nativeAll64_safetyControl_gateAux1_retainedState_fullPool_S2k_20261202&quot;,
-      &quot;step&quot;: 21912,
+      &quot;variant&quot;: &quot;formal_Alpamayo2Edge_E_nativeAll64_waypointVisual_zero_fromS21912_fullPool_S1k_20261202&quot;,
+      &quot;step&quot;: 22912,
       &quot;scenes&quot;: 12146,
-      &quot;EPDMS100&quot;: 89.23330607485828,
-      &quot;measured_score_gap_to100&quot;: 10.766693925141723,
+      &quot;EPDMS100&quot;: 89.2668101929726,
+      &quot;measured_score_gap_to100&quot;: 10.7331898070274,
       &quot;additive_loss_points&quot;: {
-        &quot;combined_multiplicative_gate&quot;: 4.153630824962951,
-        &quot;ego_progress&quot;: 3.5563542483521995,
-        &quot;time_to_collision_within_bound&quot;: 0.16760367904777587,
-        &quot;lane_keeping&quot;: 0.795749923549199,
+        &quot;combined_multiplicative_gate&quot;: 4.190680059278775,
+        &quot;ego_progress&quot;: 3.5425141583717616,
+        &quot;time_to_collision_within_bound&quot;: 0.16227417609559883,
+        &quot;lane_keeping&quot;: 0.7814153983674812,
         &quot;history_comfort&quot;: 0.20693173531556538,
-        &quot;two_frame_extended_comfort&quot;: 1.8864235139140457
+        &quot;two_frame_extended_comfort&quot;: 1.8493742795982215
       },
-      &quot;sum_additive_loss_points&quot;: 10.766693925141738,
-      &quot;at_least_one_zero_gate_scenes&quot;: 462,
-      &quot;fractional_gate_scenes&quot;: 85,
+      &quot;sum_additive_loss_points&quot;: 10.733189807027404,
+      &quot;at_least_one_zero_gate_scenes&quot;: 467,
+      &quot;fractional_gate_scenes&quot;: 84,
       &quot;individual_gate_below_one_scenes&quot;: {
-        &quot;no_at_fault_collisions&quot;: 210,
-        &quot;drivable_area_compliance&quot;: 213,
-        &quot;driving_direction_compliance&quot;: 100,
+        &quot;no_at_fault_collisions&quot;: 215,
+        &quot;drivable_area_compliance&quot;: 214,
+        &quot;driving_direction_compliance&quot;: 98,
         &quot;traffic_light_compliance&quot;: 37
       },
       &quot;EC_applicable_scenes&quot;: 10040,
-      &quot;EC_failed_scenes&quot;: 1957,
-      &quot;source_csv&quot;: &quot;/mnt/project/DriveVLA-M0/artifacts/qwen_drive_64_wta_20261128/formal_Alpamayo2Edge_E_nativeAll64_safetyControl_gateAux1_retainedState_fullPool_S2k_20261202/evaluations/step_021912/navtest_v2/scenes.csv&quot;
+      &quot;EC_failed_scenes&quot;: 1918,
+      &quot;source_csv&quot;: &quot;/mnt/project/DriveVLA-M0/artifacts/qwen_drive_64_wta_20261128/formal_Alpamayo2Edge_E_nativeAll64_waypointVisual_zero_fromS21912_fullPool_S1k_20261202/evaluations/step_022912/navtest_v2/scenes.csv&quot;
     }
   ]
 }</pre></details><details><summary>匹配对照证据及其适用范围</summary><pre>{
